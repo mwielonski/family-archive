@@ -1,0 +1,29 @@
+{
+  "name": "family-archive",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w @familytree/api\" \"npm run dev -w @familytree/web\"",
+    "build": "npm run build -w @familytree/schema && npm run build -w @familytree/api && npm run build -w @familytree/web",
+    "test": "npm run test -w @familytree/schema && npm run test -w @familytree/api",
+    "db:generate": "npm run db:generate -w @familytree/api",
+    "db:migrate": "npm run db:migrate -w @familytree/api",
+    "seed:fixtures": "tsx scripts/seed-fixtures.ts",
+    "load:space": "tsx scripts/load-space-export.ts",
+    "reconcile": "tsx scripts/reconcile.ts",
+    "check:tokens": "tsx scripts/check-design-tokens.ts",
+    "check:secrets": "tsx scripts/check-secrets.ts",
+    "seed:sample": "tsx scripts/seed-fixtures.ts",
+    "check:private-data": "tsx scripts/check-private-data.ts"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
+  }
+}

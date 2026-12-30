@@ -1,0 +1,13 @@
+[
+  {
+    "version": "v1.0.0",
+    "date": "2026-12-30",
+    "title": "Initial Public Release",
+    "category": "feature",
+    "highlights": [
+      "Published private, invite-only family archive web application with Circle, Tree, Lifetimes, Map, Stories, Ask AI, and Admin QA workflows.",
+      "White-labeled configuration via archive.config.example.json and .env.example; database starts empty with opt-in fictional sample data (npm run seed:sample).",
+      "Included vendor-agnostic genealogy research playbook, 5-grade evidence model, Research Agent interface spec, documentary pipeline guide, and step-by-step GCP deployment docs."
+    ]
+  }
+]

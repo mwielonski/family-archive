@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Environment & secrets (never commit!)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+
+# Local runtime storage & private family migration data
+.local-storage/
+migration-data/
+*.zip
+
+# OS & editor files
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Local archive config & private leak-check blocklist (never commit!)
+archive.config.json
+private-blocklist.txt

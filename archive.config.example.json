@@ -1,0 +1,14 @@
+{
+  "archiveTitle": "Family Archive",
+  "archiveSubtitle": "A private, evidence-graded family history website",
+  "sideLabels": {
+    "line_a": "Line A",
+    "line_b": "Line B"
+  },
+  "perspectiveDisclosure": "Perspective: This family archive",
+  "adminDisplayName": "Archive Admin",
+  "documentary": {
+    "title": "How Our Lines Came Together",
+    "subtitle": "Archival documentary · Every photo real, every claim graded"
+  }
+}

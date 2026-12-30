@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+/*
+ * Modern Editorial Design System (Owner-approved update to §17).
+ * Warm alabaster canvas, crisp elevated cards, clean sans UI chrome + refined serif prose,
+ * explicit Light (default) / Dark toggle persisted in localStorage via data-theme.
+ * All semantic confidence-tier dot colors and lore verdict hexes preserved verbatim from §17.4.
+ */
+:root {
+  color-scheme: light;
+  --bg: #faf9f6;
+  --surface: #ffffff;
+  --surface-alt: #f3f0e8;
+  --text: #1c1e21;
+  --dim: #5e6670;
+  --border: #e5e0d5;
+  --accent: #8a2f23;
+  --accent-soft: color-mix(in srgb, #8a2f23 10%, transparent);
+  --radius: 12px;
+
+  /* Branch inks (§17.2) */
+  --ink-pat-a: #5b7d9e;
+  --ink-mat-a: #6d8f6d;
+  --ink-pat-b: #9a6a86;
+  --ink-mat-b: #b07f4f;
+  --ink-mix: #8a7ba6;
+  --ink-root: #b08d2f;
+  --ink-unknown: #a6adb8;
+
+  /* Semantic tier dots (§17.4 fixed values) */
+  --tier-verified: #5c8a5c;
+  --tier-family: #5b7d9e;
+  --tier-open: #c08b3e;
+  --tier-unknown: #a6adb8;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+
+  /* Spec 1.5 Phase 2b motion tokens */
+  --ease-archive: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-medium: 260ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #131210;
+  --surface: #1b1a17;
+  --surface-alt: #24221d;
+  --text: #ece7dc;
+  --dim: #a19a8c;
+  --border: #312e27;
+  --accent: #e08a7a;
+  --accent-soft: color-mix(in srgb, #e08a7a 14%, transparent);
+
+  --ink-pat-a: #8fb0cc;
+  --ink-mat-a: #9dc09d;
+  --ink-pat-b: #c99ab4;
+  --ink-mat-b: #d9a877;
+  --ink-mix: #b3a4cc;
+  --ink-root: #d9b45c;
+  --ink-unknown: #6e7681;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    min-height: 2rem;
+    font-family: inherit;
+  }
+
+  /* WCAG 2.1 AA high-contrast keyboard focus ring */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--surface-alt) 25%,
+    color-mix(in srgb, var(--border) 60%, var(--surface-alt)) 50%,
+    var(--surface-alt) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.card-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+}
+
+.panel-recessed {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Editorial muted styling for OpenStreetMap Leaflet tiles in light & dark mode */
+.atlas-osm-tiles {
+  filter: saturate(0.68) contrast(0.96) brightness(1.01);
+}
+
+:root[data-theme="dark"] .atlas-osm-tiles {
+  filter: invert(92%) hue-rotate(180deg) saturate(0.55) brightness(0.88) contrast(0.95);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pin-pulse {
+    animation: pinPulse 2s ease-in-out infinite;
+  }
+
+  .view-enter {
+    animation: viewEnter var(--dur-medium) var(--ease-archive) both;
+  }
+
+  .panel-enter {
+    animation: panelEnter var(--dur-fast) var(--ease-archive) both;
+  }
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pinPulse {
+  0%,
+  100% {
+    transform: scale(1.15);
+  }
+  50% {
+    transform: scale(1.26);
+  }
+}
