@@ -73,6 +73,31 @@ This creates/enables:
 
 ---
 
+## Step 3b: Set Up Your Gemini API Key (Optional — AI & Live Research Agent)
+
+Family Archive uses a single `GEMINI_API_KEY` to power **Ask AI**, **Ancestor Chat**, and the **Research Agent** tab.
+
+1. Create a key at [Google AI Studio](https://aistudio.google.com/apikey).
+2. *(Recommended for Research Agent live web search)* **Enable billing** on the key's Google AI Studio project.
+   - Without billing, free-tier keys still work for **Ask AI**, and the **Research Agent** automatically falls back to a tailored research plan + pre-filled links to free genealogy archives (FamilySearch, Chronicling America, Internet Archive, Find a Grave).
+3. Store the key securely in **Secret Manager** (never commit it to git):
+   ```bash
+   printf '%s' "YOUR_GEMINI_API_KEY" | \
+     gcloud secrets create GEMINI_API_KEY --project="$PROJECT_ID" --data-file=- \
+     || printf '%s' "YOUR_GEMINI_API_KEY" | \
+     gcloud secrets versions add GEMINI_API_KEY --project="$PROJECT_ID" --data-file=-
+   ```
+4. Mount it on Cloud Run after your first deploy (or via `infra/cloudbuild.yaml`):
+   ```bash
+   gcloud run services update family-tree-web \
+     --project="$PROJECT_ID" \
+     --region="$REGION" \
+     --update-secrets=GEMINI_API_KEY=GEMINI_API_KEY:latest
+   ```
+   *(For local development, simply paste `GEMINI_API_KEY=...` into your gitignored `.env` file.)*
+
+---
+
 ## Step 4: Deploy via Cloud Build → Cloud Run
 
 ```bash
@@ -108,7 +133,7 @@ Security defaults enabled automatically:
 
 ## Step 6: Optional Upgrades
 
-- **Ask AI & Ancestor Chat:** Set `GEMINI_API_KEY` in Secret Manager and grant `roles/secretmanager.secretAccessor` to the Cloud Run service account. Toggle beta features per user in **Admin → Users**.
+- **Ask AI & Live Research Agent:** See [Step 3b](#step-3b-set-up-your-gemini-api-key-optional--ai--live-research-agent) to add `GEMINI_API_KEY` in Secret Manager. Toggle beta features (like Ancestor Chat) per user in **Admin → Users**.
 - **Invite Email Delivery:** Set `EMAIL_MODE=resend` and `RESEND_API_KEY` in Secret Manager.
 - **Private Documentary Streaming:** Upload your MP4 + `.srt` to `gs://$PROJECT_ID-media-originals/documentary/` ([Documentary Pipeline](methodology/documentary-pipeline.md)).
 - **Custom Domain:** Map your domain in **Cloud Run → Manage Custom Domains** and add it to Firebase Authorized Domains.
@@ -122,4 +147,5 @@ Security defaults enabled automatically:
 | **Sign-in popup blocked / unauthorized domain** | Add your exact Cloud Run URL or custom domain in Firebase → Authentication → Settings → Authorized domains. |
 | **Documentary video shows `0:00` and won't play** | Verify CSP includes `media-src 'self' https://storage.googleapis.com blob:` (default in `apps/api/src/app.ts`) and object `content-type` is `video/mp4`. |
 | **403 on signed GCS URLs** | Ensure the Cloud Run service account has `roles/iam.serviceAccountTokenCreator` (for `signBlob`) and read access to the media bucket. |
+| **Research Agent shows fallback notice (429)** | Your `GEMINI_API_KEY` hit Google Search grounding quota. Enable billing on the key in Google AI Studio for live web search; the pre-filled archive links still work immediately. |
 | **Empty tree after deploy** | Expected! The database starts empty until you run `npm run seed:sample` or ingest your own export bundle. |

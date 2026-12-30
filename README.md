@@ -69,6 +69,7 @@ cd family-archive
 npm install
 cp .env.example .env
 cp archive.config.example.json archive.config.json
+# Optional: add GEMINI_API_KEY in .env for Ask AI, Ancestor Chat & Research Agent
 ```
 
 ### 2. Run Locally (Empty Database)
