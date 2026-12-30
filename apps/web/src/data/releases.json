@@ -1,5 +1,15 @@
 [
   {
+    "version": "v1.2.0",
+    "date": "2026-12-30",
+    "title": "Dedicated Research Agent Tab (Validate & Public Discovery)",
+    "category": "feature",
+    "highlights": [
+      "Added a dedicated Research Agent tab inside Admin with two clear workflows: Validate Pending Contributions and Grow the Tree (on-demand public-source discovery).",
+      "Added Gemini + Google Search grounding (POST /api/v1/admin/research-agent/discover) following the Genealogy Research Playbook — grading online finds as Leads, logging negatives & conflicts, protecting living people (R8), and queuing proposals in Review Queue for human approval (R6)."
+    ]
+  },
+  {
     "version": "v1.1.0",
     "date": "2026-12-30",
     "title": "Runtime Archive Config & Built-In Research Agent",

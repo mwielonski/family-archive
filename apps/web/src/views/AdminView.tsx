@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ResearchAgentPanel } from '../components/ResearchAgentPanel.js';
 import { Check, X, MessageSquare, Download, RefreshCw, UserPlus, Shield, BarChart3, History, ChevronDown, ChevronRight } from 'lucide-react';
 import releasesJson from '../data/releases.json';
 import { apiFetch } from '../lib/api.js';
@@ -204,8 +205,7 @@ interface AdminReleasesResponse {
 }
 
 export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => void } = {}) {
-  const [tab, setTab] = useState<'queue' | 'users' | 'usage' | 'releases' | 'visibility' | 'integrity'>('queue');
-  const [agentRunning, setAgentRunning] = useState(false);
+  const [tab, setTab] = useState<'queue' | 'agent' | 'users' | 'usage' | 'releases' | 'visibility' | 'integrity'>('queue');
   const [releasesData, setReleasesData] = useState<AdminReleasesResponse | null>(null);
   const [changeFilter, setChangeFilter] = useState<'all' | 'user_edit' | 'drive_sync' | 'admin'>('all');
   const [expandedVersions, setExpandedVersions] = useState<Record<string, boolean>>(() => ({
@@ -477,6 +477,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
         <div className="inline-flex flex-nowrap overflow-x-auto max-w-full rounded-full border border-[var(--border)] bg-[var(--surface)] p-1 pr-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {([
             ['queue', `Review Queue (${queue.length})`],
+            ['agent', 'Research Agent'],
             ['users', 'Users & Invites'],
             ['usage', 'Usage Metrics'],
             ['releases', 'Releases & Changes'],
@@ -506,32 +507,27 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
         </div>
       )}
 
+      {tab === 'agent' && (
+        <ResearchAgentPanel
+          pendingQueueCount={queue.filter((q) => q.status === 'pending-validation').length}
+          onRefreshQueue={loadQueue}
+          onOpenQueue={() => setTab('queue')}
+          onToast={(msg) => setToast(msg)}
+        />
+      )}
+
       {tab === 'queue' && (
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-xs text-[var(--dim)]">
-              Validate pending submissions with the built-in Research Agent (never publishes without your approval).
+              Want to validate pending contributions or search public records for new ancestors?
             </p>
             <button
               type="button"
-              disabled={agentRunning || queue.filter((q) => q.status === 'pending-validation').length === 0}
-              onClick={async () => {
-                setAgentRunning(true);
-                try {
-                  const res = await apiFetch<{ processed: number }>('/api/v1/admin/research-agent/run', {
-                    method: 'POST',
-                  });
-                  setToast(`Research Agent validated ${res.processed} pending submission(s).`);
-                  await loadQueue();
-                } catch (err) {
-                  setToast(`Research Agent failed: ${err instanceof Error ? err.message : String(err)}`);
-                } finally {
-                  setAgentRunning(false);
-                }
-              }}
-              className="rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40 cursor-pointer"
+              onClick={() => setTab('agent')}
+              className="rounded-full border border-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--accent)]/10 cursor-pointer"
             >
-              {agentRunning ? 'Running Research Agent…' : 'Run Research Agent on Pending'}
+              Open Research Agent →
             </button>
           </div>
           {queue.length === 0 ? (

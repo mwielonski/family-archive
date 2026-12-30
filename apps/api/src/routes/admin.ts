@@ -1,5 +1,5 @@
 import type { FastifyInstance } from 'fastify';
-import { desc, eq, gte, inArray, sql } from 'drizzle-orm';
+import { asc, desc, eq, gte, inArray, sql } from 'drizzle-orm';
 import {
   adminApproveSchema,
   adminRejectSchema,
@@ -35,7 +35,7 @@ import type { AppContext } from '../context.js';
 import { ApiError } from '../utils/errors.js';
 import { canonicalHash } from '../utils/hash.js';
 import { writeAuditEvent } from '../services/audit.js';
-import { runResearchAgentOnPending } from '../services/researchAgentService.js';
+import { runPublicDiscoveryResearch, runResearchAgentOnPending, type ResearchGoal } from '../services/researchAgentService.js';
 import { generateFullExportZip } from '../services/exportService.js';
 import {
   isVisibleToAudience,
@@ -1378,5 +1378,58 @@ export async function registerAdminRoutes(app: FastifyInstance, ctx: AppContext)
     const admin = await requireAdmin(req);
     const result = await runResearchAgentOnPending(ctx, `in-app-agent:${admin.id}`);
     return result;
+  });
+
+  // GET /api/v1/admin/research-agent/targets — people list + pending count for Research Agent UI
+  app.get('/api/v1/admin/research-agent/targets', async (req) => {
+    await requireAdmin(req);
+    const allPeople = await ctx.db
+      .select({
+        id: persons.id,
+        displayName: persons.displayName,
+        side: persons.side,
+        birthDate: persons.birthDate,
+        deathDate: persons.deathDate,
+        birthPlace: persons.birthPlace,
+        living: persons.living,
+      })
+      .from(persons)
+      .orderBy(asc(persons.displayName));
+
+    const pendingSubs = await ctx.db
+      .select({ id: submissions.id })
+      .from(submissions)
+      .where(eq(submissions.status, 'pending-validation'));
+
+    return {
+      people: allPeople,
+      pending_count: pendingSubs.length,
+      gemini_configured: Boolean(ctx.config.geminiApiKey?.trim()),
+    };
+  });
+
+  // POST /api/v1/admin/research-agent/discover — grounded public-source discovery pass (R6: never auto-publishes)
+  app.post('/api/v1/admin/research-agent/discover', async (req) => {
+    const admin = await requireAdmin(req);
+    const body = (req.body || {}) as {
+      targetPersonId?: string;
+      customQuery?: string;
+      goal?: ResearchGoal;
+      queueProposals?: boolean;
+    };
+    if (!body.targetPersonId && !body.customQuery?.trim()) {
+      throw new ApiError(
+        400,
+        'urn:familytree:validation:missing-target',
+        'Research target required',
+        'Select a person from the archive or enter a custom research focus.',
+      );
+    }
+    return runPublicDiscoveryResearch(ctx, admin, {
+      targetPersonId: body.targetPersonId,
+      customQuery: body.customQuery,
+      goal: body.goal || 'ancestors',
+      queueProposals: body.queueProposals !== false,
+    });
   });
 }
