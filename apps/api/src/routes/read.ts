@@ -625,8 +625,8 @@ export async function registerReadRoutes(app: FastifyInstance, ctx: AppContext) 
       const srtUrl = await ctx.storage.getSignedReadUrl('documentary/family_documentary.srt', 60);
       return {
         available: true,
-        title: 'How Our Lines Came Together',
-        subtitle: 'A Family Archive Documentary · Archival documentary · Every photo real, every claim graded',
+        title: ctx.config.archiveConfig.documentary.title,
+        subtitle: ctx.config.archiveConfig.documentary.subtitle,
         videoUrl,
         srtUrl,
       };

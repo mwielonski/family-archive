@@ -1,5 +1,15 @@
 [
   {
+    "version": "v1.1.0",
+    "date": "2026-12-30",
+    "title": "Runtime Archive Config & Built-In Research Agent",
+    "category": "feature",
+    "highlights": [
+      "Added runtime archive.config.json / ARCHIVE_CONFIG_JSON loader and GET /api/v1/public-config so one codebase powers any family's private branding and labels.",
+      "Added built-in Research Agent service (POST /api/v1/admin/research-agent/run), standalone CLI/job runner (apps/api/src/jobs/runResearchAgent.ts), and Admin Review Queue trigger button."
+    ]
+  },
+  {
     "version": "v1.0.0",
     "date": "2026-12-30",
     "title": "Initial Public Release",

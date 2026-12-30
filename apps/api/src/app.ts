@@ -154,6 +154,9 @@ export async function buildApp(configOverrides?: Partial<AppConfig>) {
     });
   });
 
+  // Public non-sensitive display labels loaded from archive.config.json / ARCHIVE_CONFIG_JSON
+  app.get('/api/v1/public-config', async () => config.archiveConfig);
+
   // Health endpoint (§15 & Phase 0 acceptance)
   app.get('/healthz', async () => {
     const rows = await dbHandle.queryRaw<{ ok: number }>('SELECT 1 AS ok');

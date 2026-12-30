@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
@@ -6,6 +7,70 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 // Load monorepo root .env first, then workspace-local .env if present
 dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 dotenv.config();
+
+export interface PublicArchiveConfig {
+  archiveTitle: string;
+  archiveSubtitle: string;
+  sideLabels: {
+    line_a: string;
+    line_b: string;
+  };
+  perspectiveDisclosure: string;
+  adminDisplayName: string;
+  documentary: {
+    title: string;
+    subtitle: string;
+  };
+}
+
+const DEFAULT_ARCHIVE_CONFIG: PublicArchiveConfig = {
+  archiveTitle: 'Family Archive',
+  archiveSubtitle: 'A private, evidence-graded family history website',
+  sideLabels: {
+    line_a: 'Line A',
+    line_b: 'Line B',
+  },
+  perspectiveDisclosure: 'Perspective: This family archive',
+  adminDisplayName: 'Archive Admin',
+  documentary: {
+    title: 'How Our Lines Came Together',
+    subtitle: 'Archival documentary · Every photo real, every claim graded',
+  },
+};
+
+function loadArchiveConfig(env: NodeJS.ProcessEnv): PublicArchiveConfig {
+  let raw: Partial<PublicArchiveConfig> = {};
+  if (env.ARCHIVE_CONFIG_JSON?.trim()) {
+    try {
+      raw = JSON.parse(env.ARCHIVE_CONFIG_JSON) as Partial<PublicArchiveConfig>;
+    } catch {
+      raw = {};
+    }
+  } else {
+    const filePath = path.resolve(__dirname, '../../../archive.config.json');
+    if (fs.existsSync(filePath)) {
+      try {
+        raw = JSON.parse(fs.readFileSync(filePath, 'utf8')) as Partial<PublicArchiveConfig>;
+      } catch {
+        raw = {};
+      }
+    }
+  }
+  return {
+    archiveTitle: raw.archiveTitle || DEFAULT_ARCHIVE_CONFIG.archiveTitle,
+    archiveSubtitle: raw.archiveSubtitle || DEFAULT_ARCHIVE_CONFIG.archiveSubtitle,
+    sideLabels: {
+      line_a: raw.sideLabels?.line_a || DEFAULT_ARCHIVE_CONFIG.sideLabels.line_a,
+      line_b: raw.sideLabels?.line_b || DEFAULT_ARCHIVE_CONFIG.sideLabels.line_b,
+    },
+    perspectiveDisclosure: raw.perspectiveDisclosure || DEFAULT_ARCHIVE_CONFIG.perspectiveDisclosure,
+    adminDisplayName: raw.adminDisplayName || DEFAULT_ARCHIVE_CONFIG.adminDisplayName,
+    documentary: {
+      title: raw.documentary?.title || DEFAULT_ARCHIVE_CONFIG.documentary.title,
+      subtitle: raw.documentary?.subtitle || DEFAULT_ARCHIVE_CONFIG.documentary.subtitle,
+    },
+  };
+}
 
 export interface AppConfig {
   nodeEnv: 'development' | 'test' | 'production';
@@ -32,6 +97,7 @@ export interface AppConfig {
   geminiApiKey: string;
   geminiChatModel: string;
   geminiEmbedModel: string;
+  archiveConfig: PublicArchiveConfig;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -70,6 +136,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     geminiApiKey: env.GEMINI_API_KEY || '',
     geminiChatModel: env.GEMINI_CHAT_MODEL || 'gemini-2.5-flash',
     geminiEmbedModel: env.GEMINI_EMBED_MODEL || 'gemini-embedding-001',
+    archiveConfig: loadArchiveConfig(env),
   };
 
   // Fail-closed production guardrails

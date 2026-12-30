@@ -35,6 +35,7 @@ import type { AppContext } from '../context.js';
 import { ApiError } from '../utils/errors.js';
 import { canonicalHash } from '../utils/hash.js';
 import { writeAuditEvent } from '../services/audit.js';
+import { runResearchAgentOnPending } from '../services/researchAgentService.js';
 import { generateFullExportZip } from '../services/exportService.js';
 import {
   isVisibleToAudience,
@@ -1370,5 +1371,12 @@ export async function registerAdminRoutes(app: FastifyInstance, ctx: AppContext)
     });
 
     return { ancestor_chat_mode: mode };
+  });
+
+  // POST /api/v1/admin/research-agent/run — on-demand in-app Research Agent validation pass (admin only)
+  app.post('/api/v1/admin/research-agent/run', async (req) => {
+    const admin = await requireAdmin(req);
+    const result = await runResearchAgentOnPending(ctx, `in-app-agent:${admin.id}`);
+    return result;
   });
 }

@@ -205,6 +205,7 @@ interface AdminReleasesResponse {
 
 export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => void } = {}) {
   const [tab, setTab] = useState<'queue' | 'users' | 'usage' | 'releases' | 'visibility' | 'integrity'>('queue');
+  const [agentRunning, setAgentRunning] = useState(false);
   const [releasesData, setReleasesData] = useState<AdminReleasesResponse | null>(null);
   const [changeFilter, setChangeFilter] = useState<'all' | 'user_edit' | 'drive_sync' | 'admin'>('all');
   const [expandedVersions, setExpandedVersions] = useState<Record<string, boolean>>(() => ({
@@ -507,6 +508,32 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
 
       {tab === 'queue' && (
         <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs text-[var(--dim)]">
+              Validate pending submissions with the built-in Research Agent (never publishes without your approval).
+            </p>
+            <button
+              type="button"
+              disabled={agentRunning || queue.filter((q) => q.status === 'pending-validation').length === 0}
+              onClick={async () => {
+                setAgentRunning(true);
+                try {
+                  const res = await apiFetch<{ processed: number }>('/api/v1/admin/research-agent/run', {
+                    method: 'POST',
+                  });
+                  setToast(`Research Agent validated ${res.processed} pending submission(s).`);
+                  await loadQueue();
+                } catch (err) {
+                  setToast(`Research Agent failed: ${err instanceof Error ? err.message : String(err)}`);
+                } finally {
+                  setAgentRunning(false);
+                }
+              }}
+              className="rounded-full bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-white hover:opacity-90 disabled:opacity-40 cursor-pointer"
+            >
+              {agentRunning ? 'Running Research Agent…' : 'Run Research Agent on Pending'}
+            </button>
+          </div>
           {queue.length === 0 ? (
             <div className="card-surface p-10 text-center text-sm text-[var(--dim)]">
               The review queue is clear.

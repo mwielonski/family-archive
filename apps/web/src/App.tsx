@@ -19,6 +19,7 @@ import {
   Palette,
 } from 'lucide-react';
 import { applyTheme, getStoredTheme, toggleTheme, type ThemeMode } from './lib/theme.js';
+import { useArchiveConfig } from './lib/archiveConfig.js';
 import {
   apiFetch,
   DEV_PERSONAS,
@@ -202,6 +203,7 @@ export function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);
+  const archiveConfig = useArchiveConfig();
 
   useEffect(() => {
     if (!moreMenuOpen) return;
@@ -430,7 +432,7 @@ export function App() {
               }`}
               title="Return to Home"
             >
-              Family Archive
+              {archiveConfig.archiveTitle}
             </button>
             {PRIMARY_TABS.map((t) => {
               const isActive = t.id === 'map' ? isMapTab(activeTab) : activeTab === t.id;
@@ -943,7 +945,7 @@ export function App() {
         className="border-t border-[var(--border)]/70 bg-[var(--bg)] pb-16 md:pb-4 pt-3 px-4 text-center text-[11px] text-[var(--dim)]"
       >
         <span className="inline-flex items-center gap-2">
-          <span>Vance–Hale Family Archive</span>
+          <span>{archiveConfig.archiveTitle}</span>
           <span className="text-[var(--border)]">·</span>
           <span
             data-testid="ui-version-badge"
