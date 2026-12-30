@@ -13,6 +13,16 @@ A **private, invite-only, evidence-graded family history web app** — paired wi
 
 ---
 
+## Feature Overview Deck
+
+### Slide 1 — Bring Your Family History to Life
+![Family Archive — Slide 1: Bring Your Family History to Life](docs/images/slide-1-overview.jpg)
+
+### Slide 2 — Private by Default. Built to Share.
+![Family Archive — Slide 2: Private by Default. Built to Share.](docs/images/slide-2-experience.jpg)
+
+---
+
 ## What It Includes
 
 | Feature | Description |
