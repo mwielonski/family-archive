@@ -43,10 +43,11 @@ interface DiscoveryFinding {
 }
 
 interface DiscoveryMemo {
-  mode: 'gemini-grounded' | 'unavailable';
+  mode: 'gemini-grounded' | 'gemini-research-plan' | 'unavailable';
   target_label: string;
   goal: ResearchGoal;
   summary: string;
+  notice?: string;
   discoveries: DiscoveryFinding[];
   conflicts: Array<{ topic: string; details: string; decider_record: string }>;
   negatives: Array<{ source_checked: string; details: string }>;
@@ -375,6 +376,13 @@ export function ResearchAgentPanel({
               </button>
             )}
           </div>
+
+          {memo.notice && (
+            <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs text-[var(--text)] flex items-start gap-2">
+              <AlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
+              <span>{memo.notice}</span>
+            </div>
+          )}
 
           {memo.living_privacy_guard && (
             <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] px-3.5 py-2 text-xs text-[var(--dim)] flex items-center gap-2">

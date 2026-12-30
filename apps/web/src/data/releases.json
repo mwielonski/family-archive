@@ -1,5 +1,15 @@
 [
   {
+    "version": "v1.2.1",
+    "date": "2026-12-30",
+    "title": "Graceful Quota Fallback for Research Agent Discovery",
+    "category": "fix",
+    "highlights": [
+      "Fixed generic 500 error when Gemini Google Search grounding returns 429 RESOURCE_EXHAUSTED on free-tier API keys.",
+      "Automatically falls back to a tailored research plan plus pre-filled free archive search links (FamilySearch, Chronicling America, Internet Archive, Find a Grave) with a clear notice banner."
+    ]
+  },
+  {
     "version": "v1.2.0",
     "date": "2026-12-30",
     "title": "Dedicated Research Agent Tab (Validate & Public Discovery)",

@@ -252,10 +252,11 @@ export interface DiscoveryFinding {
 }
 
 export interface DiscoveryMemo {
-  mode: 'gemini-grounded' | 'unavailable';
+  mode: 'gemini-grounded' | 'gemini-research-plan' | 'unavailable';
   target_label: string;
   goal: ResearchGoal;
   summary: string;
+  notice?: string;
   discoveries: DiscoveryFinding[];
   conflicts: Array<{ topic: string; details: string; decider_record: string }>;
   negatives: Array<{ source_checked: string; details: string }>;
@@ -263,6 +264,40 @@ export interface DiscoveryMemo {
   grounded_urls: Array<{ title: string; uri: string }>;
   queued_count: number;
   living_privacy_guard: boolean;
+}
+
+function buildPublicArchiveSearchLinks(
+  displayName: string,
+  birthYear: string | null,
+  birthPlace: string | null,
+): Array<{ title: string; uri: string }> {
+  const qName = encodeURIComponent(displayName.trim());
+  const qFull = encodeURIComponent([displayName.trim(), birthYear || '', birthPlace || ''].filter(Boolean).join(' '));
+  const parts = displayName.trim().split(/\s+/);
+  const first = encodeURIComponent(parts[0] || '');
+  const last = encodeURIComponent(parts[parts.length - 1] || '');
+  return [
+    {
+      title: `FamilySearch: ${displayName}`,
+      uri: `https://www.familysearch.org/search/record/results?q.givenName=${first}&q.surname=${last}${birthYear ? `&q.birthLikeDate.from=${Number(birthYear) - 2}&q.birthLikeDate.to=${Number(birthYear) + 2}` : ''}`,
+    },
+    {
+      title: `Chronicling America (LOC Newspapers): ${displayName}`,
+      uri: `https://chroniclingamerica.loc.gov/search/pages/results/?andtext=${qName}`,
+    },
+    {
+      title: `Internet Archive (Directories & Histories): ${displayName}`,
+      uri: `https://archive.org/search?query=${qFull}`,
+    },
+    {
+      title: `Find a Grave (Lead only): ${displayName}`,
+      uri: `https://www.findagrave.com/memorial/search?firstname=${first}&lastname=${last}${birthYear ? `&birthyear=${birthYear}&birthyearfilter=3` : ''}`,
+    },
+    {
+      title: `Google Search (Historical records): ${displayName}`,
+      uri: `https://www.google.com/search?q=${encodeURIComponent(`"${displayName}" ${birthYear || ''} genealogy OR census OR obituary OR directory`.trim())}`,
+    },
+  ];
 }
 
 const GOAL_LABELS: Record<ResearchGoal, string> = {
@@ -441,26 +476,93 @@ Return ONLY a valid JSON object inside a \`\`\`json code block with this exact s
 }`;
 
   const aiClient = new GoogleGenAI({ apiKey: ctx.config.geminiApiKey });
-  const res = await aiClient.models.generateContent({
-    model: ctx.config.geminiChatModel || 'gemini-2.5-flash',
-    contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    config: {
-      tools: [{ googleSearch: {} }],
-      temperature: 0.2,
-    },
-  });
+  let mode: DiscoveryMemo['mode'] = 'gemini-grounded';
+  let notice: string | undefined;
+  let res: Awaited<ReturnType<typeof aiClient.models.generateContent>> | null = null;
 
-  const rawText = res.text || '';
+  try {
+    res = await aiClient.models.generateContent({
+      model: ctx.config.geminiChatModel || 'gemini-2.5-flash',
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      config: {
+        tools: [{ googleSearch: {} }],
+        temperature: 0.2,
+      },
+    });
+  } catch (err) {
+    const errMsg = err instanceof Error ? err.message : String(err);
+    const isQuotaOrToolError = /429|RESOURCE_EXHAUSTED|quota|grounding|google_search|tool/i.test(errMsg);
+    if (!isQuotaOrToolError) {
+      throw err;
+    }
+
+    // Automatic graceful fallback: run standard Gemini (no googleSearch tool) to produce a tailored
+    // research plan + pre-filled links to free genealogy archives without failing with 500.
+    mode = 'gemini-research-plan';
+    notice =
+      'Live Google Search grounding hit a quota limit (429 RESOURCE_EXHAUSTED) on your current Gemini API key. Generated a tailored research plan and pre-filled free archive search links below. Enable billing on your Gemini API key in Google AI Studio for live web-grounded search.';
+
+    const fallbackPrompt = `${prompt}
+
+IMPORTANT: Live web search is unavailable for this call. Do NOT invent fake URLs or pretend you opened a live webpage. Instead:
+- Propose specific, concrete historical records to check next for this exact person/era/place (censuses, draft cards, city directories, county marriages, obituaries, passenger lists, parish registers) and alternate name spellings.
+- Leave "source_url" omitted unless it is a general archive home URL.
+- Put specific recommended spelling variants and archive tips in "discoveries" (graded "open-lead") and "next_angles".`;
+
+    try {
+      res = await aiClient.models.generateContent({
+        model: ctx.config.geminiChatModel || 'gemini-2.5-flash',
+        contents: [{ role: 'user', parts: [{ text: fallbackPrompt }] }],
+        config: { temperature: 0.2 },
+      });
+    } catch {
+      // Even if standard Gemini quota is also exhausted, return useful pre-filled free archive links!
+      const links = buildPublicArchiveSearchLinks(
+        targetPerson?.displayName || input.customQuery?.trim() || '',
+        targetPerson?.birthDate?.slice(0, 4) || null,
+        targetPerson?.birthPlace || null,
+      );
+      return {
+        mode: 'unavailable',
+        target_label: targetLabel,
+        goal,
+        summary: `Gemini API quota is currently exhausted (429 RESOURCE_EXHAUSTED). Use the pre-filled free public genealogy search links below for ${targetLabel} right away, or enable billing / wait for quota reset on your Gemini API key.`,
+        notice,
+        discoveries: [],
+        conflicts: [],
+        negatives: [],
+        next_angles: [
+          'Check the pre-filled FamilySearch, Chronicling America, Internet Archive, and Find a Grave links below.',
+          'Try alternate surname spellings and check siblings/spouses (cluster research).',
+          'Email the local public library genealogy desk for obituary scans and city directory lookups.',
+        ],
+        grounded_urls: links,
+        queued_count: 0,
+        living_privacy_guard: livingPrivacyGuard,
+      };
+    }
+  }
+
+  const rawText = res?.text || '';
   const parsed = extractJsonBlock(rawText);
 
-  // Extract verified URLs directly from Gemini's grounding metadata
+  // Extract verified URLs directly from Gemini's grounding metadata, or provide pre-filled archive links in fallback mode
   const groundedUrls: Array<{ title: string; uri: string }> = [];
-  const meta = (res as { candidates?: Array<{ groundingMetadata?: { groundingChunks?: Array<{ web?: { uri?: string; title?: string } }> } }> })
-    .candidates?.[0]?.groundingMetadata;
+  const meta = (res as { candidates?: Array<{ groundingMetadata?: { groundingChunks?: Array<{ web?: { uri?: string; title?: string } }> } }> } | null)
+    ?.candidates?.[0]?.groundingMetadata;
   for (const chunk of meta?.groundingChunks || []) {
     if (chunk.web?.uri && !groundedUrls.some((u) => u.uri === chunk.web!.uri)) {
       groundedUrls.push({ title: chunk.web.title || chunk.web.uri, uri: chunk.web.uri });
     }
+  }
+  if (groundedUrls.length === 0) {
+    groundedUrls.push(
+      ...buildPublicArchiveSearchLinks(
+        targetPerson?.displayName || input.customQuery?.trim() || '',
+        targetPerson?.birthDate?.slice(0, 4) || null,
+        targetPerson?.birthPlace || null,
+      ),
+    );
   }
 
   const rawDiscoveries = Array.isArray(parsed?.discoveries) ? parsed!.discoveries : [];
@@ -590,10 +692,11 @@ Return ONLY a valid JSON object inside a \`\`\`json code block with this exact s
   });
 
   return {
-    mode: 'gemini-grounded',
+    mode,
     target_label: targetLabel,
     goal,
     summary: memoSummary,
+    notice,
     discoveries,
     conflicts,
     negatives,
