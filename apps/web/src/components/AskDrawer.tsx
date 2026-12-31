@@ -311,7 +311,7 @@ export function AskDrawer({
                 )}
 
                 <div className="space-y-2">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Try asking
                   </div>
                   <div className="flex flex-col gap-2">
@@ -355,7 +355,7 @@ export function AskDrawer({
                     </div>
 
                     {m.content && (
-                      <div className="text-[10px] font-medium text-[var(--dim)] pt-1">
+                      <div className="text-xs font-medium text-[var(--dim)] pt-1">
                         Perspective: the archive’s family archive
                         {friendlyFirstName ? ` (signed in as ${friendlyFirstName})` : ''}
                       </div>
@@ -363,7 +363,7 @@ export function AskDrawer({
 
                     {m.citations && m.citations.length > 0 && (
                       <div className="border-t border-dashed border-[var(--border)] pt-3 space-y-2">
-                        <div className="text-[10px] font-semibold uppercase tracking-widest text-[var(--dim)]">
+                        <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                           From the archive ({m.citations.length})
                         </div>
                         <div className="flex flex-wrap gap-1.5">
@@ -377,7 +377,7 @@ export function AskDrawer({
                               }}
                               className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs hover:border-[var(--accent)] transition-colors cursor-pointer"
                             >
-                              <span className="tabular-nums text-[10px] text-[var(--accent)]">[{c.index}]</span>
+                              <span className="tabular-nums text-xs text-[var(--accent)]">[{c.index}]</span>
                               <span className="font-medium truncate max-w-[180px]">{c.title}</span>
                               <ArrowUpRight className="h-3 w-3 text-[var(--dim)]" />
                             </button>

@@ -328,7 +328,7 @@ export function PlacesView({
               <div className="flex items-start justify-between gap-2">
                 <div>
                   {detail.entries.length > 0 && (
-                    <div className="text-[10px] font-semibold uppercase tracking-widest text-[var(--accent)] mb-0.5">
+                    <div className="text-xs font-semibold tracking-[0.01em] text-[var(--accent)] mb-0.5">
                       {(KIND_LABELS[detail.entries[0].link_kind] || detail.entries[0].link_kind).toUpperCase()} RECORD
                     </div>
                   )}
@@ -355,7 +355,7 @@ export function PlacesView({
                   {detail.total_count} {detail.total_count === 1 ? 'record' : 'records'}
                 </span>
                 {detail.coarsened_for_living && (
-                  <span className="rounded bg-[var(--surface-alt)] px-1.5 py-0.5 text-[10px] text-[var(--dim)]">
+                  <span className="rounded bg-[var(--surface-alt)] px-1.5 py-0.5 text-xs text-[var(--dim)]">
                     Town-level pin
                   </span>
                 )}
@@ -391,7 +391,7 @@ export function PlacesView({
                         ) : (
                           <span className="font-medium">{e.label}</span>
                         )}
-                        <div className="text-[10px] text-[var(--dim)] mt-0.5">
+                        <div className="text-xs text-[var(--dim)] mt-0.5">
                           {KIND_LABELS[e.link_kind] || e.link_kind}
                           {e.is_inference ? ' · inference' : ''}
                           {e.sublabel ? ` · ${e.sublabel}` : ''}
@@ -404,7 +404,7 @@ export function PlacesView({
               )}
 
               {detail.coordinate_source && (
-                <div className="border-t border-[var(--border)] pt-2 text-[10px] text-[var(--dim)]">
+                <div className="border-t border-[var(--border)] pt-2 text-xs text-[var(--dim)]">
                   <strong>Coordinate source:</strong> {detail.coordinate_source}
                 </div>
               )}
@@ -412,7 +412,7 @@ export function PlacesView({
           ) : clusterPlaces && clusterPlaces.length > 0 ? (
             <div className="card-surface p-4 space-y-2.5">
               <div className="flex items-center justify-between gap-2">
-                <div className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                   Places in this cluster ({clusterPlaces.length})
                 </div>
                 <button
@@ -438,7 +438,7 @@ export function PlacesView({
                       className="w-full py-2 text-left text-xs hover:text-[var(--accent)] cursor-pointer flex items-center justify-between gap-2"
                     >
                       <span className="font-medium truncate">{cp.name}</span>
-                      <span className="text-[10px] text-[var(--dim)] shrink-0">
+                      <span className="text-xs text-[var(--dim)] shrink-0">
                         {cp.total_count} {cp.total_count === 1 ? 'record' : 'records'}
                       </span>
                     </button>
@@ -458,7 +458,7 @@ export function PlacesView({
           {data && data.unlocated.length > 0 && (
             <div className="card-surface p-4 space-y-2.5">
               <div className="space-y-1">
-                <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                <div className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                   <HelpCircle className="h-3.5 w-3.5 text-[var(--tier-open)]" />
                   Not yet pinned on map ({data.unlocated.length})
                 </div>
@@ -478,7 +478,7 @@ export function PlacesView({
                     >
                       <span className="font-medium truncate">{u.name}</span>
                       <span
-                        className="text-[10px] text-[var(--dim)] shrink-0"
+                        className="text-xs text-[var(--dim)] shrink-0"
                         title={`${u.total_count} linked record${u.total_count === 1 ? '' : 's'}`}
                       >
                         {u.total_count} {u.total_count === 1 ? 'record' : 'records'}

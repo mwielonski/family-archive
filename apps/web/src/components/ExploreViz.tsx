@@ -451,7 +451,7 @@ export function ExploreViz({
                   x={320}
                   y={324}
                   textAnchor="middle"
-                  className="fill-[var(--dim)] text-[10px] font-semibold uppercase tracking-widest pointer-events-none"
+                  className="fill-[var(--dim)] text-xs font-semibold tracking-[0.01em] pointer-events-none"
                 >
                   Root
                 </text>
@@ -560,7 +560,7 @@ export function ExploreViz({
                       />
                     )}
                   </div>
-                  <span className="w-20 shrink-0 text-right tabular-nums text-[10px] text-[var(--dim)]">
+                  <span className="w-20 shrink-0 text-right tabular-nums text-xs text-[var(--dim)]">
                     {p.birthYear}–{p.living ? 'now' : p.deathYear || '?'}
                   </span>
                 </button>

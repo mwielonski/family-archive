@@ -237,7 +237,7 @@ export function TimelineView({
                         : 'card-surface'
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-wider text-[var(--dim)]">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs tracking-[0.01em] text-[var(--dim)]">
                     <span className="inline-flex items-center gap-1 font-semibold">
                       {isEra && <Globe2 className="h-3 w-3" />}
                       {isQuestion && <HelpCircle className="h-3 w-3 text-[var(--tier-open)]" />}
@@ -286,7 +286,7 @@ export function TimelineView({
                       </button>
                     ))}
                     {entry.source_citation && (
-                      <span className="text-[10px] text-[var(--dim)]">
+                      <span className="text-xs text-[var(--dim)]">
                         Source: {entry.source_citation}
                       </span>
                     )}

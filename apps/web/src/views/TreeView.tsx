@@ -821,7 +821,7 @@ export function TreeView({
             )}
 
             <div className="min-w-0 space-y-0.5">
-              <div className="text-[10px] font-semibold uppercase tracking-widest text-[var(--dim)]">
+              <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                 {GEN_LABELS[depth] || `Generation ${depth + 1}`}
               </div>
               {u.unknownLabel ? (
@@ -886,7 +886,7 @@ export function TreeView({
               const bpB = bu.partnerBId ? people[bu.partnerBId] : null;
               return (
                 <div key={bu.id} className="panel-recessed p-3 space-y-0.5">
-                  <div className="text-[10px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+                  <div className="text-xs font-semibold tracking-[0.01em] text-[var(--accent)]">
                     {relationLabel}
                   </div>
                   <div className="flex flex-wrap items-center gap-x-2 font-editorial text-sm font-semibold">
@@ -978,7 +978,7 @@ export function TreeView({
                       className="flex w-full items-center justify-between px-3 py-2 text-left text-xs hover:bg-[var(--surface-alt)] cursor-pointer"
                     >
                       <span className="font-medium truncate">{person.displayName}</span>
-                      <span className="text-[10px] text-[var(--dim)]">{yearOf(person.birthDate)}</span>
+                      <span className="text-xs text-[var(--dim)]">{yearOf(person.birthDate)}</span>
                     </button>
                   ))}
                 </div>
@@ -1125,7 +1125,7 @@ export function TreeView({
                     top: 9,
                     width: layout.CARD_W,
                   }}
-                  className="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)]"
+                  className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]"
                 >
                   {GEN_LABELS[depth] || `Generation ${depth + 1}`}
                 </div>
@@ -1242,7 +1242,7 @@ export function TreeView({
                       ) : (
                         <div className="space-y-1.5">
                           {isCollateral && relationLabel && (
-                            <div className="text-[9.5px] font-bold uppercase tracking-widest text-[var(--accent)]">
+                            <div className="text-[9.5px] font-bold tracking-[0.01em] text-[var(--accent)]">
                               {relationLabel}
                             </div>
                           )}
@@ -1290,7 +1290,7 @@ export function TreeView({
                                     </button>
                                   </div>
                                   {isChildMatch && (
-                                    <span className="shrink-0 rounded-full bg-[var(--accent)] px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-white">
+                                    <span className="shrink-0 rounded-full bg-[var(--accent)] px-1.5 py-0.5 text-[11px] font-bold tracking-[0.01em] text-white">
                                       Child
                                     </span>
                                   )}
@@ -1370,7 +1370,7 @@ export function TreeView({
 
       {/* Compact Legend */}
       <div className="card-surface px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)]">Confidence Tiers</span>
+        <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">Confidence Tiers</span>
         <div className="flex flex-wrap gap-4">
           <ConfidenceTag tier="verified" />
           <ConfidenceTag tier="family" />

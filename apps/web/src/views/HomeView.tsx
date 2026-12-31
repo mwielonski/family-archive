@@ -343,7 +343,7 @@ export function HomeView({
                       x={x}
                       y={y + 4}
                       textAnchor="middle"
-                      className="fill-white text-[10px] font-bold pointer-events-none"
+                      className="fill-white text-xs font-bold pointer-events-none"
                     >
                       {getInitials(item.person.displayName)}
                     </text>
@@ -439,7 +439,7 @@ export function HomeView({
           onClick={hookCard.onTap}
           className="card-surface w-full p-5 text-left hover:border-[var(--accent)] transition-colors cursor-pointer space-y-1.5"
         >
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.01em] text-[var(--accent)]">
             {hookCard.kind === 'on-this-day' ? (
               <Calendar className="h-3.5 w-3.5" />
             ) : (
@@ -480,7 +480,7 @@ export function HomeView({
       {/* 6. "Your line, in words" (PER-2 nearest family medallions) */}
       {nearestLinks.length > 0 && (
         <section className="space-y-2.5">
-          <div className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)] px-1">
+          <div className="flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)] px-1">
             <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" />
             <span>Your nearest family</span>
           </div>

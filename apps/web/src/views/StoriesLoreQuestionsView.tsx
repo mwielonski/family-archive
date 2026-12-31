@@ -90,7 +90,7 @@ export function StoriesView({ onOpenPerson }: { onOpenPerson: (slug: string) => 
                 <Film className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-[var(--accent-gold)]">
+                <div className="text-xs font-semibold tracking-[0.01em] text-[var(--accent-gold)]">
                   Archive Film · Private Family Screening
                 </div>
                 <h2 className="font-editorial text-lg sm:text-xl font-bold leading-snug">
@@ -160,7 +160,7 @@ export function StoriesView({ onOpenPerson }: { onOpenPerson: (slug: string) => 
       {/* Spec 1.6 §5 (CC-1..CC-7): Editorial-gated Close Calls collection */}
       <section className="panel-recessed p-4 sm:p-5 space-y-2" aria-label="Close Calls">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+          <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--accent)]">
             Close Calls · 0 approved yet
           </div>
           <span className="text-[11px] text-[var(--dim)]">Editorial gate active</span>
@@ -185,7 +185,7 @@ export function StoriesView({ onOpenPerson }: { onOpenPerson: (slug: string) => 
       <div className="grid grid-cols-1 gap-5">
         {items.map((st) => (
           <article key={st.id} className="card-surface p-5 sm:p-6 space-y-3">
-            <div className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">{st.branchLabel}</div>
+            <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">{st.branchLabel}</div>
             <h2 className="font-editorial text-xl font-bold">{st.title}</h2>
             <RichText text={st.bodyMd} className="font-editorial text-base leading-relaxed" />
 
@@ -346,13 +346,13 @@ export function LoreView({ onOpenPerson }: { onOpenPerson: (slug: string) => voi
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 text-xs">
                     {v.evidenceForMd && (
                       <div className="panel-recessed p-3">
-                        <div className="font-semibold uppercase tracking-wider text-[var(--dim)] mb-1">Evidence for</div>
+                        <div className="font-semibold tracking-[0.01em] text-[var(--dim)] mb-1">Evidence for</div>
                         <p>{v.evidenceForMd}</p>
                       </div>
                     )}
                     {v.evidenceAgainstMd && (
                       <div className="panel-recessed p-3">
-                        <div className="font-semibold uppercase tracking-wider text-[var(--dim)] mb-1">Evidence against</div>
+                        <div className="font-semibold tracking-[0.01em] text-[var(--dim)] mb-1">Evidence against</div>
                         <p>{v.evidenceAgainstMd}</p>
                       </div>
                     )}
@@ -455,7 +455,7 @@ export function QuestionsView({ canSubmit }: { canSubmit: boolean }) {
           <div key={q.id} className="card-surface p-5 space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <div className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                   For {q.askTo} · {q.topic}
                 </div>
                 {q.askToContext && <div className="text-xs text-[var(--dim)]">{q.askToContext}</div>}
@@ -484,7 +484,7 @@ export function QuestionsView({ canSubmit }: { canSubmit: boolean }) {
 
             {q.answerMd ? (
               <div className="panel-recessed p-3.5 space-y-1">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                   What they said {q.answeredBy ? `— ${q.answeredBy}` : ''}
                 </div>
                 <p className="font-editorial text-sm whitespace-pre-wrap">{q.answerMd}</p>

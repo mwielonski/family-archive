@@ -180,12 +180,12 @@ export function PersonaChatDrawer({
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-semibold tracking-[0.01em] text-[var(--accent)]">
                     <Sparkles className="h-3 w-3" />
                     AI Historical Simulation
                   </span>
                   {context?.ai_mode === 'mock' && (
-                    <span className="rounded-full bg-[var(--surface-alt)] px-2 py-0.5 text-[10px] tabular-nums text-[var(--dim)]">
+                    <span className="rounded-full bg-[var(--surface-alt)] px-2 py-0.5 text-xs tabular-nums text-[var(--dim)]">
                       Local Mock Mode
                     </span>
                   )}
@@ -245,7 +245,7 @@ export function PersonaChatDrawer({
                 </div>
 
                 <div className="space-y-2">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Suggested starters
                   </div>
                   <div className="space-y-2">
@@ -289,20 +289,20 @@ export function PersonaChatDrawer({
                       <span
                         key={src.id}
                         title={src.citation}
-                        className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[10px] text-[var(--dim)]"
+                        className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-xs text-[var(--dim)]"
                       >
                         <BookOpen className="h-2.5 w-2.5 text-[var(--accent)]" />
                         {src.title}
                       </span>
                     ))}
                     {m.usedHistoricalContext && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-alt)] px-2 py-0.5 text-[10px] text-[var(--dim)]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-alt)] px-2 py-0.5 text-xs text-[var(--dim)]">
                         <Globe2 className="h-2.5 w-2.5 text-[var(--dim)]" />
                         Includes historical context · based on available public knowledge
                       </span>
                     )}
                     {m.boundaryTriggered && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-alt)] px-2 py-0.5 text-[10px] text-[var(--dim)]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--surface-alt)] px-2 py-0.5 text-xs text-[var(--dim)]">
                         <ShieldCheck className="h-2.5 w-2.5 text-[var(--accent)]" />
                         Guided back to family & era topics
                       </span>

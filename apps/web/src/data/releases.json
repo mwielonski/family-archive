@@ -1,5 +1,16 @@
 [
   {
+    "version": "v1.3.0",
+    "date": "2026-12-30",
+    "title": "Design Polish Pass 2 & 3 (Sentence Case, Flattened Cards, View Transitions & Hovercard)",
+    "category": "ux",
+    "highlights": [
+      "Calmed 127 ALL CAPS eyebrow/micro labels to clean editorial sentence case and lifted 64 tiny 9px/10px labels for readability.",
+      "Flattened nested bordered card boxes in Research Agent into calm surface-tinted panels.",
+      "Added progressive Same-Document View Transitions (respecting prefers-reduced-motion) for smooth tab switches and a reusable accessible AncestorHovercard component."
+    ]
+  },
+  {
     "version": "v1.2.2",
     "date": "2026-12-30",
     "title": "Design Polish Pass 1 (Typography, Tokens & Transitions)",

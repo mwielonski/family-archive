@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { applyTheme, getStoredTheme, toggleTheme, type ThemeMode } from './lib/theme.js';
 import { useArchiveConfig } from './lib/archiveConfig.js';
+import { withViewTransition } from './lib/viewTransition.js';
 import {
   apiFetch,
   DEV_PERSONAS,
@@ -226,15 +227,17 @@ export function App() {
   // Sync URL hash for shareable links & working browser Back/Forward
   const setActiveTab = useCallback(
     (nextTab: TabId) => {
-      setActiveTabState(nextTab);
-      if (nextTab === 'places') setMapMode('places');
-      if (nextTab === 'journeys') setMapMode('journeys');
-      setMoreMenuOpen(false);
+      withViewTransition(() => {
+        setActiveTabState(nextTab);
+        if (nextTab === 'places') setMapMode('places');
+        if (nextTab === 'journeys') setMapMode('journeys');
+        setMoreMenuOpen(false);
+        setSelectedPersonSlugState(null);
+      });
       const nextHash =
         nextTab === 'map'
           ? `#map?view=${encodeURIComponent(mapMode)}`
           : buildHash(nextTab, null);
-      setSelectedPersonSlugState(null);
       if (window.location.hash !== nextHash) {
         window.history.pushState(null, '', nextHash);
       }
@@ -468,7 +471,7 @@ export function App() {
                 <span>More</span>
                 {openQuestionsCount > 0 && (
                   <span
-                    className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+                    className={`rounded-full px-1.5 py-0.2 text-xs font-bold ${
                       isMoreActive ? 'bg-[var(--accent)] text-white' : 'bg-[var(--accent)] text-white'
                     }`}
                   >
@@ -483,7 +486,7 @@ export function App() {
                   role="menu"
                   className="absolute left-0 top-full mt-2 w-56 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-2 shadow-lg z-50"
                 >
-                  <div className="px-2.5 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="px-2.5 pt-1 pb-1 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Explore
                   </div>
                   {MORE_EXPLORE_TABS.map((t) => {
@@ -502,7 +505,7 @@ export function App() {
                       >
                         <span>{t.label}</span>
                         {t.id === 'questions' && openQuestionsCount > 0 && (
-                          <span className="rounded-full bg-[var(--accent)] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                          <span className="rounded-full bg-[var(--accent)] px-1.5 py-0.5 text-xs font-bold text-white">
                             {openQuestionsCount}
                           </span>
                         )}
@@ -511,7 +514,7 @@ export function App() {
                   })}
 
                   <div className="my-1.5 border-t border-[var(--border)]" />
-                  <div className="px-2.5 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="px-2.5 pt-1 pb-1 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                     About
                   </div>
                   {MORE_ABOUT_TABS.map((t) => {
@@ -576,7 +579,7 @@ export function App() {
             >
               <Search className="h-3.5 w-3.5" />
               <span className="hidden xl:inline">Search</span>
-              <kbd className="hidden xl:inline rounded bg-[var(--surface-alt)] px-1 text-[10px]">
+              <kbd className="hidden xl:inline rounded bg-[var(--surface-alt)] px-1 text-xs">
                 ⌘K
               </kbd>
             </button>
@@ -696,7 +699,7 @@ export function App() {
               >
                 <span>Home</span>
               </button>
-              <div className="px-3 pt-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+              <div className="px-3 pt-2 pb-1 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Explore
               </div>
               {[...PRIMARY_TABS, ...MORE_EXPLORE_TABS].map((t) => {
@@ -726,7 +729,7 @@ export function App() {
               })}
 
               <div className="my-2 border-t border-[var(--border)]" />
-              <div className="px-3 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+              <div className="px-3 pt-1 pb-1 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                 About
               </div>
               {MORE_ABOUT_TABS.map((t) => {
@@ -798,7 +801,7 @@ export function App() {
             <div className="border-t border-[var(--border)] p-4 space-y-2 text-xs text-[var(--dim)]">
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate">Signed in as {user.email}</span>
-                <span className="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 tabular-nums text-[10px] font-semibold text-[var(--text)]">
+                <span className="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 tabular-nums text-xs font-semibold text-[var(--text)]">
                   {CURRENT_RELEASE.version}
                 </span>
               </div>
@@ -949,7 +952,7 @@ export function App() {
           <span className="text-[var(--border)]">·</span>
           <span
             data-testid="ui-version-badge"
-            className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 tabular-nums text-[10px] font-semibold text-[var(--text)]"
+            className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 tabular-nums text-xs font-semibold text-[var(--text)]"
             title={`${CURRENT_RELEASE.title} (${CURRENT_RELEASE.date})`}
           >
             UI {CURRENT_RELEASE.version} ({CURRENT_RELEASE.date})
@@ -1031,7 +1034,7 @@ export function App() {
           <button
             type="button"
             onClick={() => setActiveTab('trees')}
-            className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium cursor-pointer ${
+            className={`flex flex-col items-center justify-center gap-0.5 text-xs font-medium cursor-pointer ${
               activeTab === 'trees' ? 'text-[var(--accent)]' : 'text-[var(--dim)]'
             }`}
           >
@@ -1041,7 +1044,7 @@ export function App() {
           <button
             type="button"
             onClick={() => setActiveTab('people')}
-            className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium cursor-pointer ${
+            className={`flex flex-col items-center justify-center gap-0.5 text-xs font-medium cursor-pointer ${
               activeTab === 'people' ? 'text-[var(--accent)]' : 'text-[var(--dim)]'
             }`}
           >
@@ -1051,7 +1054,7 @@ export function App() {
           <button
             type="button"
             onClick={() => setActiveTab('stories')}
-            className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium cursor-pointer ${
+            className={`flex flex-col items-center justify-center gap-0.5 text-xs font-medium cursor-pointer ${
               activeTab === 'stories' ? 'text-[var(--accent)]' : 'text-[var(--dim)]'
             }`}
           >
@@ -1061,7 +1064,7 @@ export function App() {
           <button
             type="button"
             onClick={() => setActiveTab('map')}
-            className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium cursor-pointer ${
+            className={`flex flex-col items-center justify-center gap-0.5 text-xs font-medium cursor-pointer ${
               isMapTab(activeTab) ? 'text-[var(--accent)]' : 'text-[var(--dim)]'
             }`}
           >
@@ -1071,7 +1074,7 @@ export function App() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className={`flex flex-col items-center justify-center gap-0.5 text-[10px] font-medium cursor-pointer ${
+            className={`flex flex-col items-center justify-center gap-0.5 text-xs font-medium cursor-pointer ${
               !['trees', 'people', 'stories', 'map', 'places', 'journeys'].includes(activeTab)
                 ? 'text-[var(--accent)]'
                 : 'text-[var(--dim)]'

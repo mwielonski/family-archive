@@ -128,7 +128,7 @@ export function SignInView({
               {busy ? 'Signing in…' : 'Sign in with Google'}
             </button>
 
-            <div className="flex items-center gap-3 text-[11px] uppercase tracking-wider text-[var(--dim)]">
+            <div className="flex items-center gap-3 text-[11px] tracking-[0.01em] text-[var(--dim)]">
               <div className="h-px flex-1 bg-[var(--border)]" />
               <span>or email &amp; password</span>
               <div className="h-px flex-1 bg-[var(--border)]" />
@@ -220,7 +220,7 @@ export function SignInView({
           </div>
         ) : (
           <div className="panel-recessed p-4 space-y-2.5 text-left">
-            <div className="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)]">
+            <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
               Local Dev Sign-In (Persona Switcher)
             </div>
             <div className="flex flex-col gap-2">

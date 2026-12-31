@@ -170,7 +170,7 @@ export function ResearchAgentPanel({
       {/* Intro banner */}
       <div className="panel-recessed p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-1 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.01em] text-[var(--accent)]">
             <Sparkles className="h-3.5 w-3.5" />
             Archive Research Agent
           </div>
@@ -199,7 +199,7 @@ export function ResearchAgentPanel({
         {/* Mode A: Validate user contributions */}
         <section className="card-surface p-5 space-y-4 flex flex-col justify-between">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
               <CheckCircle2 className="h-4 w-4 text-[var(--accent)]" />
               A · Validate Contributions
             </div>
@@ -209,7 +209,7 @@ export function ResearchAgentPanel({
               and prose rules (R3), then attaches an advisory validation report.
             </p>
             <div className="pt-2">
-              <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 flex items-center justify-between">
+              <div className="rounded-xl bg-[var(--surface-alt)] px-3.5 py-2.5 flex items-center justify-between">
                 <span className="text-xs text-[var(--dim)]">Awaiting validation</span>
                 <span className="tabular-nums text-base font-bold text-[var(--text)]">{pendingCount}</span>
               </div>
@@ -250,7 +250,7 @@ export function ResearchAgentPanel({
         <section className="card-surface p-5 lg:col-span-2">
           <form onSubmit={handleDiscover} className="space-y-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+              <div className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                 <Compass className="h-4 w-4 text-[var(--accent)]" />
                 B · Grow the Tree (Public Source Search)
               </div>
@@ -263,7 +263,7 @@ export function ResearchAgentPanel({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="block space-y-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                   Target Person (optional)
                 </span>
                 <select
@@ -284,7 +284,7 @@ export function ResearchAgentPanel({
               </label>
 
               <label className="block space-y-1">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                   Extra Focus / Custom Lead
                 </span>
                 <input
@@ -298,7 +298,7 @@ export function ResearchAgentPanel({
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+              <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Research Goal
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -358,7 +358,7 @@ export function ResearchAgentPanel({
         <section className="card-surface p-5 sm:p-6 space-y-5" aria-label="Research Memo">
           <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] pb-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+              <div className="inline-flex items-center gap-1.5 text-[11px] font-semibold tracking-[0.01em] text-[var(--accent)]">
                 <BookOpen className="h-3.5 w-3.5" />
                 Research Memo · {memo.goal}
               </div>
@@ -394,7 +394,7 @@ export function ResearchAgentPanel({
 
           {/* Discoveries */}
           <div className="space-y-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+            <h4 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
               Discoveries &amp; Leads ({memo.discoveries.length})
             </h4>
             {memo.discoveries.length === 0 ? (
@@ -406,14 +406,14 @@ export function ResearchAgentPanel({
                 {memo.discoveries.map((d, idx) => (
                   <article
                     key={idx}
-                    className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-4 space-y-2"
+                    className="rounded-xl bg-[var(--surface-alt)]/65 p-4 space-y-2"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[10px] font-semibold uppercase tracking-widest rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[var(--accent)]">
+                      <span className="text-xs font-semibold tracking-[0.01em] rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[var(--accent)]">
                         {d.proposed_type} · Lead
                       </span>
                       {d.queued_submission_id && (
-                        <span className="text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                        <span className="text-xs font-medium text-emerald-600 dark:text-emerald-400">
                           Queued for review
                         </span>
                       )}
@@ -448,7 +448,7 @@ export function ResearchAgentPanel({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
               {memo.conflicts.length > 0 && (
                 <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4 space-y-2">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                  <div className="text-xs font-semibold tracking-[0.01em] text-amber-700 dark:text-amber-400">
                     Conflicts Found ({memo.conflicts.length})
                   </div>
                   {memo.conflicts.map((c, i) => (
@@ -465,7 +465,7 @@ export function ResearchAgentPanel({
 
               {memo.negatives.length > 0 && (
                 <div className="panel-recessed p-4 space-y-2">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Negatives Logged ({memo.negatives.length})
                   </div>
                   {memo.negatives.map((n, i) => (
@@ -483,7 +483,7 @@ export function ResearchAgentPanel({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
             {memo.next_angles.length > 0 && (
               <div className="space-y-1.5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+                <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                   Recommended Next Angles
                 </div>
                 <ul className="list-disc list-inside space-y-1 text-xs text-[var(--text)]">
@@ -496,7 +496,7 @@ export function ResearchAgentPanel({
 
             {memo.grounded_urls.length > 0 && (
               <div className="space-y-1.5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+                <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                   Verified Search Sources ({memo.grounded_urls.length})
                 </div>
                 <ul className="space-y-1 text-xs">

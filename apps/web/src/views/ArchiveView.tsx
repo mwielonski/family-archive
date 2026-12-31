@@ -217,7 +217,7 @@ export function ArchiveView({
           <div className="space-y-5">
             {/* Title & Metadata Header */}
             <header className="card-surface p-5 space-y-2.5">
-              <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-wider text-[var(--dim)]">
+              <div className="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.01em] text-[var(--dim)]">
                 {detail.document_type && (
                   <span className="rounded bg-[var(--surface-alt)] px-2 py-0.5 font-semibold">
                     {DOC_TYPE_LABELS[detail.document_type] || detail.document_type}
@@ -251,7 +251,7 @@ export function ArchiveView({
                     >
                       <User className="h-3 w-3 text-[var(--dim)]" />
                       <span className="font-medium">{p.display_name}</span>
-                      <span className="text-[10px] text-[var(--dim)]">
+                      <span className="text-xs text-[var(--dim)]">
                         ({p.role}
                         {p.is_inference ? ', inference' : ''})
                       </span>
@@ -266,7 +266,7 @@ export function ArchiveView({
               {/* Scan Pane */}
               <div className="lg:col-span-7 card-surface overflow-hidden">
                 <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2.5 bg-[var(--surface-alt)]/50">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <span className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Original Document
                   </span>
                   {detail.scan_url && !detail.mime_type.includes('pdf') && (
@@ -350,7 +350,7 @@ export function ArchiveView({
               <div className="lg:col-span-5 space-y-4">
                 <section className="card-surface overflow-hidden">
                   <div className="flex items-center gap-1 border-b border-[var(--border)] px-3 py-2 bg-[var(--surface-alt)]/50">
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[var(--dim)] mr-auto pl-1">
+                    <span className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)] mr-auto pl-1">
                       Parsed Text
                     </span>
                     {detail.transcription && (
@@ -417,7 +417,7 @@ export function ArchiveView({
                 {/* Dated Side List for Primary Person */}
                 {detail.side_list.length > 0 && (
                   <section className="card-surface p-4 space-y-2.5">
-                    <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                    <h2 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                       More documents for {primaryPerson?.display_name || 'this person'}
                     </h2>
                     <ul className="divide-y divide-[var(--border)]">
@@ -594,7 +594,7 @@ export function ArchiveView({
               </div>
 
               <div className="p-3.5 flex-1 flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-2 text-[10px] uppercase tracking-wider text-[var(--dim)]">
+                <div className="flex items-center justify-between gap-2 text-xs tracking-[0.01em] text-[var(--dim)]">
                   <span>{doc.document_type ? DOC_TYPE_LABELS[doc.document_type] || doc.document_type : 'Document'}</span>
                   {doc.document_date && <span className="font-medium">{doc.document_date.display}</span>}
                 </div>
@@ -607,7 +607,7 @@ export function ArchiveView({
                   </p>
                 )}
                 {(doc.has_transcription || doc.has_translation) && (
-                  <div className="flex items-center gap-1.5 pt-1 text-[10px] text-[var(--accent)] font-medium">
+                  <div className="flex items-center gap-1.5 pt-1 text-xs text-[var(--accent)] font-medium">
                     {doc.has_transcription && <span>Transcription</span>}
                     {doc.has_transcription && doc.has_translation && <span>·</span>}
                     {doc.has_translation && <span>Translation</span>}

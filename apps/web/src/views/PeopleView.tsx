@@ -131,7 +131,7 @@ export function PeopleView({
         <div className="space-y-6">
           {grouped.map(([branch, list]) => (
             <section key={branch} className="space-y-2">
-              <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">{branch}</h2>
+              <h2 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">{branch}</h2>
               <div className="card-surface divide-y divide-[var(--border)] overflow-hidden">
                 {list.map((p) => (
                   <button

@@ -159,6 +159,20 @@ body {
   filter: invert(92%) hue-rotate(180deg) saturate(0.55) brightness(0.88) contrast(0.95);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: var(--ease-archive);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .pin-pulse {
     animation: pinPulse 2s ease-in-out infinite;

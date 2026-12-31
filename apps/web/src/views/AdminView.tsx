@@ -541,7 +541,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                 <article key={item.id} className="card-surface p-5 space-y-4">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+                      <span className="text-xs font-semibold tracking-[0.01em] text-[var(--accent)]">
                         {item.type} {item.targetId ? `→ ${item.targetId}` : ''}
                       </span>
                       <div className="text-xs text-[var(--dim)]">
@@ -553,7 +553,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] p-3.5 space-y-2">
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                      <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                         Proposed Change
                       </div>
                       <pre className="text-xs overflow-x-auto">{JSON.stringify(item.payloadJson, null, 2)}</pre>
@@ -561,7 +561,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                     </div>
 
                     <div className="panel-recessed p-3.5 space-y-2">
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                      <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                         Research Agent Validation Report (Advisory)
                       </div>
                       {latestReport ? (
@@ -674,7 +674,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
 
           <section className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+              <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Registered Users ({usersData.users.length})
               </h3>
             </div>
@@ -685,12 +685,12 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                     <div className="font-medium flex flex-wrap items-center gap-2">
                       <span>{u.displayName}</span>
                       {u.betaFeatures && (
-                        <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--accent)]">
+                        <span className="rounded-full bg-[var(--accent-soft)] px-2 py-0.5 text-xs font-semibold tracking-[0.01em] text-[var(--accent)]">
                           Beta
                         </span>
                       )}
                       {u.status === 'disabled' && (
-                        <span className="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                        <span className="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                           Disabled
                         </span>
                       )}
@@ -738,7 +738,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
 
           <section className="space-y-2">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+              <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Invite History ({usersData.invites.length})
               </h3>
             </div>
@@ -749,7 +749,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                 </div>
               ) : (
                 <table className="w-full text-left text-xs">
-                  <thead className="border-b border-[var(--border)] bg-[var(--surface-alt)] text-[11px] uppercase tracking-wider text-[var(--dim)]">
+                  <thead className="border-b border-[var(--border)] bg-[var(--surface-alt)] text-[11px] tracking-[0.01em] text-[var(--dim)]">
                     <tr>
                       <th className="px-4 py-2.5 font-semibold">Email</th>
                       <th className="px-4 py-2.5 font-semibold">Role</th>
@@ -783,7 +783,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                           <td className="px-4 py-3 capitalize text-[var(--dim)]">{inv.role}</td>
                           <td className="px-4 py-3">
                             <span
-                              className={`inline-flex rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${statusClass}`}
+                              className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-[0.01em] ${statusClass}`}
                             >
                               {statusLabel}
                             </span>
@@ -812,7 +812,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
 
           {usersData.recent_activity && usersData.recent_activity.length > 0 && (
             <section className="space-y-2">
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+              <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Recent Archive Activity
               </h3>
               <div className="card-surface divide-y divide-[var(--border)]">
@@ -913,7 +913,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
               {/* KPI Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                 <div className="card-surface p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Active Members
                   </div>
                   <div className="mt-1 font-editorial text-2xl font-bold">{usageData.summary.active_users}</div>
@@ -922,7 +922,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                   </div>
                 </div>
                 <div className="card-surface p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Page Views
                   </div>
                   <div className="mt-1 font-editorial text-2xl font-bold">{usageData.summary.page_views}</div>
@@ -931,7 +931,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                   </div>
                 </div>
                 <div className="card-surface p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Profile Views
                   </div>
                   <div className="mt-1 font-editorial text-2xl font-bold">{usageData.summary.person_views}</div>
@@ -940,7 +940,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                   </div>
                 </div>
                 <div className="card-surface p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                     AI &amp; Chat
                   </div>
                   <div className="mt-1 font-editorial text-2xl font-bold">
@@ -951,7 +951,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                   </div>
                 </div>
                 <div className="card-surface p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Archive Opens
                   </div>
                   <div className="mt-1 font-editorial text-2xl font-bold">{usageData.summary.document_views}</div>
@@ -960,7 +960,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                   </div>
                 </div>
                 <div className="card-surface p-4">
-                  <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Searches
                   </div>
                   <div className="mt-1 font-editorial text-2xl font-bold">{usageData.summary.searches}</div>
@@ -974,7 +974,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
                 <div className="card-surface p-5 lg:col-span-2 space-y-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                    <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                       Daily Activity ({usageData.range === 'all' ? 'All time' : usageData.range})
                     </h3>
                     <span className="text-[11px] text-[var(--dim)]">
@@ -1006,7 +1006,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                             );
                           })}
                         </div>
-                        <div className="flex justify-between text-[10px] tabular-nums text-[var(--dim)]">
+                        <div className="flex justify-between text-xs tabular-nums text-[var(--dim)]">
                           <span>{usageData.daily_activity[0]?.date}</span>
                           <span>{usageData.daily_activity[usageData.daily_activity.length - 1]?.date}</span>
                         </div>
@@ -1016,7 +1016,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                 </div>
 
                 <div className="card-surface p-5 space-y-3">
-                  <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                  <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Top Sections
                   </h3>
                   {usageData.sections.length === 0 ? (
@@ -1048,7 +1048,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
               {/* Top Content Row */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="card-surface p-4 space-y-2.5">
-                  <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                  <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Most Viewed People
                   </h3>
                   {usageData.top_people.length === 0 ? (
@@ -1066,7 +1066,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                 </div>
 
                 <div className="card-surface p-4 space-y-2.5">
-                  <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                  <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Most Opened Documents
                   </h3>
                   {usageData.top_documents.length === 0 ? (
@@ -1084,7 +1084,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                 </div>
 
                 <div className="card-surface p-4 space-y-2.5">
-                  <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                  <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Most Chatted Ancestors
                   </h3>
                   {usageData.top_persona_chats.length === 0 ? (
@@ -1104,7 +1104,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
 
               {/* Per-User Engagement Table */}
               <section className="space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                   Engagement by Family Member ({usageData.by_user.length})
                 </h3>
                 <div className="card-surface overflow-x-auto">
@@ -1114,7 +1114,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                     </div>
                   ) : (
                     <table className="w-full text-left text-xs">
-                      <thead className="border-b border-[var(--border)] bg-[var(--surface-alt)] text-[11px] uppercase tracking-wider text-[var(--dim)]">
+                      <thead className="border-b border-[var(--border)] bg-[var(--surface-alt)] text-[11px] tracking-[0.01em] text-[var(--dim)]">
                         <tr>
                           <th className="px-4 py-2.5 font-semibold">Member</th>
                           <th className="px-3 py-2.5 font-semibold">Role</th>
@@ -1182,7 +1182,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
           {/* Summary KPI Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <div className="card-surface p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+              <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Latest Version
               </div>
               <div className="mt-1 font-editorial text-2xl font-bold text-[var(--accent)]">
@@ -1193,7 +1193,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
               </div>
             </div>
             <div className="card-surface p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+              <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Last Research Agent Drive Sync
               </div>
               <div className="mt-1 font-editorial text-lg font-bold truncate">
@@ -1208,7 +1208,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
               </div>
             </div>
             <div className="card-surface p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+              <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Pending User Edits
               </div>
               <div className="mt-1 font-editorial text-2xl font-bold">
@@ -1219,7 +1219,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
               </div>
             </div>
             <div className="card-surface p-4">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+              <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Approved User Edits
               </div>
               <div className="mt-1 font-editorial text-2xl font-bold">
@@ -1233,7 +1233,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
 
           {/* Expandable App Release Timeline */}
           <section className="space-y-2.5">
-            <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+            <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
               Application Version History
             </h3>
             <div className="card-surface divide-y divide-[var(--border)]">
@@ -1264,7 +1264,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                           {rel.version}
                         </span>
                         <span className="font-medium text-sm text-[var(--text)]">{rel.title}</span>
-                        <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--dim)]">
+                        <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-xs tracking-[0.01em] text-[var(--dim)]">
                           {rel.category}
                         </span>
                       </div>
@@ -1288,7 +1288,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
           {/* Filterable Recent Changes & Suggested Edits Table */}
           <section className="space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+              <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Recent Changes &amp; Suggested Edits
               </h3>
               <div className="inline-flex rounded-full border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs">
@@ -1330,7 +1330,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                 }
                 return (
                   <table className="w-full text-left text-xs">
-                    <thead className="border-b border-[var(--border)] bg-[var(--surface-alt)] text-[11px] uppercase tracking-wider text-[var(--dim)]">
+                    <thead className="border-b border-[var(--border)] bg-[var(--surface-alt)] text-[11px] tracking-[0.01em] text-[var(--dim)]">
                       <tr>
                         <th className="px-4 py-2.5 font-semibold">When</th>
                         <th className="px-3 py-2.5 font-semibold">Type</th>
@@ -1355,7 +1355,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                               {formatRelativeTime(row.at)}
                             </td>
                             <td className="px-3 py-2.5 whitespace-nowrap">
-                              <span className="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text)]">
+                              <span className="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-xs font-semibold tracking-[0.01em] text-[var(--text)]">
                                 {typeLabel}
                               </span>
                             </td>
@@ -1455,7 +1455,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                         {c.field}
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 font-semibold uppercase text-[10px] ${
+                        className={`rounded-full px-2 py-0.5 font-semibold uppercase text-xs ${
                           c.visibility === 'internal'
                             ? 'bg-[var(--tier-open)]/15 text-[var(--tier-open)]'
                             : 'bg-[var(--tier-verified)]/15 text-[var(--tier-verified)]'
@@ -1494,7 +1494,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
 
           {visData.reconciliation_flags.length > 0 && (
             <div className="card-surface p-4 space-y-2">
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+              <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Union Reconciliation Flags ({visData.reconciliation_flags.length})
               </h3>
               {visData.reconciliation_flags.map((f) => (
@@ -1515,7 +1515,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {Object.entries(integrity.counts).map(([k, v]) => (
               <div key={k} className="card-surface p-4">
-                <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                <div className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                   {k.replace(/_/g, ' ')}
                 </div>
                 <div className="mt-1 font-editorial text-2xl font-bold">{v}</div>

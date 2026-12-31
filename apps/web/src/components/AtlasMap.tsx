@@ -476,7 +476,7 @@ export function AtlasMap({
     <div className="relative w-full h-full">
       {badgeLabel && (
         <div className="absolute top-3 left-3 z-[400] pointer-events-none">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-sm px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text)] shadow-sm">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)]/92 backdrop-blur-sm px-3 py-1 text-[11px] font-semibold tracking-[0.01em] text-[var(--text)] shadow-sm">
             {badgeLabel}
           </span>
         </div>

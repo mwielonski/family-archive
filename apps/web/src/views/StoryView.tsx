@@ -71,7 +71,7 @@ export function StoryView({
 
       {/* Prominent "Ask the Archive" Bar */}
       <section className="card-surface p-5 space-y-3">
-        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+        <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.01em] text-[var(--accent)]">
           <Sparkles className="h-3.5 w-3.5" />
           Ask the Family Archive
         </div>
@@ -106,7 +106,7 @@ export function StoryView({
       {/* Contents card */}
       {page && page.sections.length > 0 && (
         <section className="card-surface p-6 space-y-3">
-          <div className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">In this story</div>
+          <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">In this story</div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {page.sections.map((sec, idx) => (
               <a
@@ -142,7 +142,7 @@ export function StoryView({
 
             {sec.person_ids && sec.person_ids.length > 0 && (
               <div className="flex flex-wrap items-center gap-2 pt-2">
-                <span className="text-xs font-medium uppercase tracking-wider text-[var(--dim)]">Meet them:</span>
+                <span className="text-xs font-medium tracking-[0.01em] text-[var(--dim)]">Meet them:</span>
                 {sec.person_ids.map((pid) => (
                   <button
                     key={pid}

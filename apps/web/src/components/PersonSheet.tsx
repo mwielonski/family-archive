@@ -242,7 +242,7 @@ export function PersonSheet({
                   {/* Vitals */}
                   <div className="panel-recessed p-3.5 space-y-2 text-sm">
                     <div className="flex gap-3">
-                      <span className="w-14 shrink-0 text-xs font-medium uppercase tracking-wider text-[var(--dim)]">
+                      <span className="w-14 shrink-0 text-xs font-medium tracking-[0.01em] text-[var(--dim)]">
                         Born
                       </span>
                       <span>
@@ -251,7 +251,7 @@ export function PersonSheet({
                       </span>
                     </div>
                     <div className="flex gap-3">
-                      <span className="w-14 shrink-0 text-xs font-medium uppercase tracking-wider text-[var(--dim)]">
+                      <span className="w-14 shrink-0 text-xs font-medium tracking-[0.01em] text-[var(--dim)]">
                         {data.person.living ? 'Status' : 'Died'}
                       </span>
                       <span>
@@ -279,7 +279,7 @@ export function PersonSheet({
                   {/* Spec 1.2-views §5.1: "What we don't know yet" open-question block (absent if empty) */}
                   {data.open_questions && data.open_questions.length > 0 && (
                     <section className="space-y-2.5">
-                      <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)] flex items-center gap-1.5">
+                      <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)] flex items-center gap-1.5">
                         <HelpCircle className="h-3.5 w-3.5 text-[var(--tier-open)]" />
                         What we don&apos;t know yet
                       </h3>
@@ -345,7 +345,7 @@ export function PersonSheet({
                   {/* Family / Families block (§10.3 — no singular spouse field, no former/current/ordinal labels) */}
                   {data.families && data.families.length > 0 && (
                     <section className="space-y-2.5">
-                      <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                      <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                         {data.families.length === 1 ? 'Family' : 'Families'}
                       </h3>
                       <div className="space-y-2.5">
@@ -386,7 +386,7 @@ export function PersonSheet({
                               )}
                               {fam.children.length > 0 && (
                                 <div className="pl-8 flex flex-wrap items-center gap-1.5 pt-0.5">
-                                  <span className="text-[11px] font-medium uppercase tracking-wider text-[var(--dim)]">
+                                  <span className="text-[11px] font-medium tracking-[0.01em] text-[var(--dim)]">
                                     Children:
                                   </span>
                                   {fam.children.map((ch) => (
@@ -410,7 +410,7 @@ export function PersonSheet({
 
                   {data.unresolved_children && data.unresolved_children.length > 0 && (
                     <section className="space-y-2">
-                      <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                      <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                         Children — union not yet established
                       </h3>
                       <div className="flex flex-wrap gap-1.5">
@@ -439,7 +439,7 @@ export function PersonSheet({
                     });
                     return (
                     <section className="space-y-3">
-                      <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                      <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                         <MapPin className="h-3.5 w-3.5" />
                         Residences
                       </h3>
@@ -498,12 +498,12 @@ export function PersonSheet({
                       });
                     return (
                     <section className="space-y-2.5">
-                      <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                      <h3 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                         Documented Facts
                       </h3>
                       {uniqueFacts.map((c) => (
                           <div key={c.id} className="rounded-lg border border-[var(--border)] p-3 space-y-1">
-                            <div className="text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+                            <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                               {c.field.replace(/_/g, ' ')}
                             </div>
                             <div className="text-sm">
@@ -523,7 +523,7 @@ export function PersonSheet({
                   {/* Stories */}
                   {data.stories.length > 0 && (
                     <section className="space-y-3">
-                      <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                      <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                         <BookOpen className="h-3.5 w-3.5" />
                         Related Stories
                       </h3>
@@ -544,7 +544,7 @@ export function PersonSheet({
                   {/* Gallery */}
                   {data.gallery.length > 0 && (
                     <section className="space-y-3">
-                      <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                      <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                         <FileText className="h-3.5 w-3.5" />
                         From the family archive
                       </h3>
@@ -601,7 +601,7 @@ export function PersonSheet({
                   {/* Open Questions */}
                   {data.questions.length > 0 && (
                     <section className="space-y-2">
-                      <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                      <h3 className="flex items-center gap-1.5 text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                         <HelpCircle className="h-3.5 w-3.5" />
                         Questions
                       </h3>

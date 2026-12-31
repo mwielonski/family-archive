@@ -322,7 +322,7 @@ export function JourneysView({
             {/* Attached Single-Row Toolbar: Start-Here Presets + Layer Toggles */}
             <div className="border-b border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)] mr-1">
+                <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)] mr-1">
                   Start here:
                 </span>
                 {(
@@ -500,12 +500,12 @@ export function JourneysView({
                   <div className="flex flex-wrap items-center gap-2">
                     <ConfidenceTag tier={normalizeTier(selectedPlace.evidenceTier)} />
                     {selectedPlace.displayRule === 'hollow' && (
-                      <span className="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-[10px] font-semibold uppercase text-[var(--dim)]">
+                      <span className="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-xs font-semibold uppercase text-[var(--dim)]">
                         Hollow ring
                       </span>
                     )}
                     {selectedPlace.displayRule === 'side-list-only' && (
-                      <span className="rounded-full border border-dashed border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-[10px] font-semibold uppercase text-[var(--dim)]">
+                      <span className="rounded-full border border-dashed border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 text-xs font-semibold uppercase text-[var(--dim)]">
                         Unpinned
                       </span>
                     )}
@@ -527,7 +527,7 @@ export function JourneysView({
 
                   {selectedPlace.whatWouldProve && (
                     <div className="rounded-lg bg-[var(--surface-alt)] border border-[var(--border)] px-3 py-2.5 text-xs space-y-1">
-                      <div className="font-semibold uppercase tracking-wider text-[10px] text-[var(--accent)]">
+                      <div className="font-semibold tracking-[0.01em] text-xs text-[var(--accent)]">
                         What would prove or narrow this further
                       </div>
                       <p className="text-[var(--text)] leading-relaxed">
@@ -595,7 +595,7 @@ export function JourneysView({
                 {Object.entries(FAMILY_LINE_META).map(([key, meta]) => (
                   <span key={key} className="inline-flex items-center gap-1">
                     <span
-                      className="inline-flex h-4 w-4 items-center justify-center rounded-full text-[10px] font-bold text-white"
+                      className="inline-flex h-4 w-4 items-center justify-center rounded-full text-xs font-bold text-white"
                       style={{ backgroundColor: meta.color }}
                     >
                       {meta.short}
@@ -627,7 +627,7 @@ export function JourneysView({
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span className="font-semibold text-[var(--text)]">{rt.label}</span>
-                        <span className="rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider border border-[var(--border)] bg-[var(--surface)]">
+                        <span className="rounded-full px-2 py-0.5 text-xs font-semibold tracking-[0.01em] border border-[var(--border)] bg-[var(--surface)]">
                           {rt.status === 'candidate' ? 'Candidate (dotted)' : 'Known crossing'}
                         </span>
                       </div>
@@ -698,7 +698,7 @@ export function JourneysView({
                     }`}
                   >
                     <div
-                      className={`text-[10px] font-semibold uppercase tracking-wider ${
+                      className={`text-xs font-semibold tracking-[0.01em] ${
                         active ? 'text-white/80' : 'text-[var(--dim)]'
                       }`}
                     >
@@ -733,7 +733,7 @@ export function JourneysView({
           {/* Cohort Editorial Vignette with Explicit 3-Tier Evidence Badges */}
           <article className="card-surface p-6 space-y-5 max-w-6xl mx-auto">
             <div className="space-y-1.5">
-              <div className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+              <div className="text-xs font-semibold tracking-[0.01em] text-[var(--accent)]">
                 {activeCohort.anchorYears} · Normal Life Vignette
               </div>
               <h2 className="font-editorial text-2xl font-bold">{activeCohort.title}</h2>
@@ -784,7 +784,7 @@ export function JourneysView({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
               {activeCohort.distanceTimeJson.length > 0 && (
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-4 space-y-3">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <h4 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                     Distance Felt as Time
                   </h4>
                   <div className="space-y-3">
@@ -809,7 +809,7 @@ export function JourneysView({
 
               {activeCohort.ageParallelsJson.length > 0 && (
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-alt)] p-4 space-y-3">
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+                  <h4 className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                     At Your Age — Generational Lens
                   </h4>
                   <div className="space-y-2.5">
@@ -832,7 +832,7 @@ export function JourneysView({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 border-t border-dashed border-[var(--border)] pt-4 text-xs">
               {activeCohort.verifyNextMd && (
                 <div>
-                  <strong className="uppercase tracking-wider text-[var(--accent)]">
+                  <strong className="tracking-[0.01em] text-[var(--accent)]">
                     Verify next:{' '}
                   </strong>
                   <span className="text-[var(--dim)]">{activeCohort.verifyNextMd}</span>
@@ -840,7 +840,7 @@ export function JourneysView({
               )}
               {activeCohort.doNotClaimMd && (
                 <div>
-                  <strong className="uppercase tracking-wider text-[var(--dim)]">Guardrail: </strong>
+                  <strong className="tracking-[0.01em] text-[var(--dim)]">Guardrail: </strong>
                   <span className="text-[var(--dim)]">{activeCohort.doNotClaimMd}</span>
                 </div>
               )}
@@ -938,7 +938,7 @@ export function JourneysView({
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <div className="text-xs font-semibold uppercase tracking-wider text-[var(--dim)]">
+                      <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                         {p.displayRule === 'side-list-only'
                           ? 'Unpinned blank (no coordinates)'
                           : p.displayRule === 'dotted'
@@ -1162,7 +1162,7 @@ export function JourneysView({
 
                   {j.sourceRecords.length > 0 && (
                     <div className="border-t border-dashed border-[var(--border)] pt-3 text-xs text-[var(--dim)]">
-                      <strong className="uppercase tracking-wider">From the record — </strong>
+                      <strong className="tracking-[0.01em]">From the record — </strong>
                       {j.sourceRecords.join(' · ')}
                     </div>
                   )}

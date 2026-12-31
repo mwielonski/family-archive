@@ -167,7 +167,7 @@ export function LineThroughYouCard({
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {node.year && (
-                    <span className="tabular-nums text-[10px] opacity-75">b. {node.year}</span>
+                    <span className="tabular-nums text-xs opacity-75">b. {node.year}</span>
                   )}
                   {isOpenLink && (
                     <span title="Open lead / unverified link">

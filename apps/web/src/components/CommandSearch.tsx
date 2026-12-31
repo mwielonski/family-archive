@@ -112,7 +112,7 @@ export function CommandSearch({
               type="button"
               onClick={() => onOpenChange(false)}
               aria-label="Close search"
-              className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px] text-[var(--dim)] hover:text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
+              className="rounded border border-[var(--border)] px-1.5 py-0.5 text-xs text-[var(--dim)] hover:text-[var(--text)] hover:border-[var(--accent)] cursor-pointer"
             >
               ESC
             </button>
@@ -164,7 +164,7 @@ export function CommandSearch({
                     }`}
                   >
                     <div className="min-w-0 space-y-0.5">
-                      <div className="text-[10px] font-semibold uppercase tracking-widest text-[var(--dim)]">
+                      <div className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                         {r.entity_type}
                       </div>
                       <div className="font-editorial text-sm font-medium truncate">{r.title}</div>

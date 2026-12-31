@@ -12,7 +12,7 @@ export function DesignSystemView({
     <div className="space-y-8">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[var(--border)] pb-5">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.01em] text-[var(--accent)]">
             <Palette className="h-3.5 w-3.5" />
             Spec 1.5 · Phase 1 (DS-1 / DS-2 / DS-4)
           </div>
@@ -57,7 +57,7 @@ export function DesignSystemView({
               <div>
                 <div className="text-sm font-semibold">{c.name}</div>
                 <div className="text-[11px] text-[var(--dim)]">{c.role}</div>
-                <div className="mt-1 flex justify-between tabular-nums text-[10px] text-[var(--dim)]">
+                <div className="mt-1 flex justify-between tabular-nums text-xs text-[var(--dim)]">
                   <span>L: {c.light}</span>
                   <span>D: {c.dark}</span>
                 </div>
@@ -102,7 +102,7 @@ export function DesignSystemView({
                     <div className="text-[var(--dim)]">{b.role}</div>
                   </div>
                 </div>
-                <code className="tabular-nums text-[10px] text-[var(--dim)]">{b.cssVar}</code>
+                <code className="tabular-nums text-xs text-[var(--dim)]">{b.cssVar}</code>
               </div>
             ))}
           </div>
@@ -115,7 +115,7 @@ export function DesignSystemView({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {Object.values(DESIGN_TOKENS.fonts).map((f) => (
             <div key={f.cssVar} className="panel-recessed p-4 space-y-1">
-              <div className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
+              <div className="text-xs font-semibold tracking-[0.01em] text-[var(--accent)]">
                 {f.name} · <code>{f.cssVar}</code>
               </div>
               <p className="text-xs text-[var(--dim)]">{f.usage}</p>
@@ -228,7 +228,7 @@ export function DesignSystemView({
         </div>
         <div className="card-surface overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[var(--border)] bg-[var(--surface-alt)] text-[11px] uppercase tracking-wider text-[var(--dim)]">
+            <thead className="border-b border-[var(--border)] bg-[var(--surface-alt)] text-[11px] tracking-[0.01em] text-[var(--dim)]">
               <tr>
                 <th className="px-4 py-2.5 font-semibold">Surface</th>
                 <th className="px-3 py-2.5 font-semibold">Rule</th>
@@ -242,7 +242,7 @@ export function DesignSystemView({
                   <td className="px-4 py-3 font-medium text-[var(--text)]">{item.surface}</td>
                   <td className="px-3 py-3 text-[var(--dim)] whitespace-nowrap">{item.rule}</td>
                   <td className="px-3 py-3 whitespace-nowrap">
-                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--text)]">
+                    <span className="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2.5 py-0.5 text-xs font-semibold tracking-[0.01em] text-[var(--text)]">
                       {item.disposition}
                     </span>
                   </td>

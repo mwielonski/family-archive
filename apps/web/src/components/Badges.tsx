@@ -47,11 +47,11 @@ export function ConfidenceTag({
   const meta = TIER_MAP[tier || 'unknown'] || TIER_MAP.unknown;
 
   const chip = (
-    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--dim)]">
+    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.01em] text-[var(--dim)]">
       <span className="h-2 w-2 rounded-full shrink-0" style={{ backgroundColor: meta.color }} />
       <span>{meta.label}</span>
       {isInference && (
-        <span className="rounded-full border border-[var(--border)] px-1.5 py-0.5 text-[10px] normal-case tracking-normal">
+        <span className="rounded-full border border-[var(--border)] px-1.5 py-0.5 text-xs normal-case tracking-normal">
           inference
         </span>
       )}
@@ -76,7 +76,7 @@ export function ConfidenceTag({
           sideOffset={6}
           className="z-50 max-w-xs rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3 shadow-lg text-xs"
         >
-          <div className="font-semibold uppercase tracking-wider text-[10px] text-[var(--accent)] mb-1">
+          <div className="font-semibold tracking-[0.01em] text-xs text-[var(--accent)] mb-1">
             Why we believe this
           </div>
           <p className="text-[var(--dim)] mb-1.5">{meta.desc}</p>
@@ -91,7 +91,7 @@ export function VerdictBadge({ verdict }: { verdict: string }) {
   const meta = VERDICT_MAP[verdict] || { label: verdict, bg: '#5f6a72' };
   return (
     <span
-      className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-white"
+      className="inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-bold tracking-[0.01em] text-white"
       style={{ backgroundColor: meta.bg }}
     >
       {meta.label}

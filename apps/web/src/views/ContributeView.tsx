@@ -202,7 +202,7 @@ export function ContributeView({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="space-y-1.5 block">
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)]">
+              <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                 Contribution Type
               </span>
               <select
@@ -220,7 +220,7 @@ export function ContributeView({
             </label>
 
             <div className="space-y-1.5 relative">
-              <label className="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)] block">
+              <label className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)] block">
                 Related Relative (optional)
               </label>
               <input
@@ -278,7 +278,7 @@ export function ContributeView({
 
           {(type === 'correction' || type === 'new-fact' || type === 'story') && (
             <label className="space-y-1.5 block">
-              <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)]">
+              <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                 {type === 'story' ? 'Story Title' : 'What are you updating? (e.g., birthplace, marriage date, occupation)'}
               </span>
               <input
@@ -292,7 +292,7 @@ export function ContributeView({
           )}
 
           <label className="space-y-1.5 block">
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)]">
+            <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
               {type === 'new-person' ? 'Full Name' : type === 'story' ? 'Story Text' : 'Proposed Detail / Correction'}
             </span>
             <textarea
@@ -306,7 +306,7 @@ export function ContributeView({
           </label>
 
           <label className="space-y-1.5 block">
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)]">
+            <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
               How do we know? (Source / Memory)
             </span>
             <input
@@ -319,7 +319,7 @@ export function ContributeView({
           </label>
 
           <label className="space-y-1.5 block">
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)]">
+            <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
               Additional Note for the admin (optional)
             </span>
             <textarea
@@ -332,7 +332,7 @@ export function ContributeView({
 
           {/* Attachment Upload */}
           <div className="space-y-2">
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[var(--dim)] block">
+            <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)] block">
               Attach Photos or Documents (optional)
             </span>
             <label className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-[var(--border)] bg-[var(--bg)] p-4 text-sm text-[var(--dim)] hover:border-[var(--accent)] transition-colors">
@@ -400,7 +400,7 @@ export function ContributeView({
               <article key={s.id} className="card-surface p-5 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
+                    <span className="text-xs font-semibold tracking-[0.01em] text-[var(--dim)]">
                       {s.type} {s.targetId ? `· ${s.targetId}` : ''}
                     </span>
                   </div>
@@ -417,7 +417,7 @@ export function ContributeView({
                 {s.validation_summary && (
                   <div className="panel-recessed p-3.5 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--dim)]">
+                      <span className="text-[11px] font-semibold tracking-[0.01em] text-[var(--dim)]">
                         What the record search found
                       </span>
                       <VerdictBadge verdict={s.validation_summary.verdict} />
