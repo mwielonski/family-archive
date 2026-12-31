@@ -185,7 +185,7 @@ export function PersonaChatDrawer({
                     AI Historical Simulation
                   </span>
                   {context?.ai_mode === 'mock' && (
-                    <span className="rounded-full bg-[var(--surface-alt)] px-2 py-0.5 text-[10px] font-mono text-[var(--dim)]">
+                    <span className="rounded-full bg-[var(--surface-alt)] px-2 py-0.5 text-[10px] tabular-nums text-[var(--dim)]">
                       Local Mock Mode
                     </span>
                   )}
@@ -336,7 +336,7 @@ export function PersonaChatDrawer({
                     >
                       {copiedTranscript ? (
                         <>
-                          <Check className="h-3 w-3 text-[#5c8a5c]" /> Copied
+                          <Check className="h-3 w-3 text-[var(--tier-verified)]" /> Copied
                         </>
                       ) : (
                         <>

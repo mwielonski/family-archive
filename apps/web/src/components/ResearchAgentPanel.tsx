@@ -211,7 +211,7 @@ export function ResearchAgentPanel({
             <div className="pt-2">
               <div className="rounded-xl border border-[var(--border)] bg-[var(--bg)] px-3.5 py-2.5 flex items-center justify-between">
                 <span className="text-xs text-[var(--dim)]">Awaiting validation</span>
-                <span className="font-mono text-base font-bold text-[var(--text)]">{pendingCount}</span>
+                <span className="tabular-nums text-base font-bold text-[var(--text)]">{pendingCount}</span>
               </div>
             </div>
           </div>

@@ -1006,7 +1006,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                             );
                           })}
                         </div>
-                        <div className="flex justify-between text-[10px] font-mono text-[var(--dim)]">
+                        <div className="flex justify-between text-[10px] tabular-nums text-[var(--dim)]">
                           <span>{usageData.daily_activity[0]?.date}</span>
                           <span>{usageData.daily_activity[usageData.daily_activity.length - 1]?.date}</span>
                         </div>
@@ -1029,7 +1029,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                           <div key={s.section} className="space-y-1">
                             <div className="flex justify-between text-xs">
                               <span className="capitalize font-medium text-[var(--text)]">{s.section}</span>
-                              <span className="font-mono text-[var(--dim)]">{s.count}</span>
+                              <span className="tabular-nums text-[var(--dim)]">{s.count}</span>
                             </div>
                             <div className="h-2 w-full rounded-full bg-[var(--surface-alt)] overflow-hidden">
                               <div
@@ -1058,7 +1058,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                       {usageData.top_people.map((p) => (
                         <div key={p.id} className="flex items-center justify-between py-1.5 text-xs">
                           <span className="truncate font-medium text-[var(--text)] pr-2">{p.name}</span>
-                          <span className="font-mono text-[var(--dim)] shrink-0">{p.count}</span>
+                          <span className="tabular-nums text-[var(--dim)] shrink-0">{p.count}</span>
                         </div>
                       ))}
                     </div>
@@ -1076,7 +1076,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                       {usageData.top_documents.map((d) => (
                         <div key={d.id} className="flex items-center justify-between py-1.5 text-xs">
                           <span className="truncate font-medium text-[var(--text)] pr-2">{d.title}</span>
-                          <span className="font-mono text-[var(--dim)] shrink-0">{d.count}</span>
+                          <span className="tabular-nums text-[var(--dim)] shrink-0">{d.count}</span>
                         </div>
                       ))}
                     </div>
@@ -1094,7 +1094,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                       {usageData.top_persona_chats.map((c) => (
                         <div key={c.id} className="flex items-center justify-between py-1.5 text-xs">
                           <span className="truncate font-medium text-[var(--text)] pr-2">{c.name}</span>
-                          <span className="font-mono text-[var(--dim)] shrink-0">{c.count}</span>
+                          <span className="tabular-nums text-[var(--dim)] shrink-0">{c.count}</span>
                         </div>
                       ))}
                     </div>
@@ -1139,13 +1139,13 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                             <td className="px-3 py-3 text-[var(--dim)] whitespace-nowrap" title={formatDateTime(u.lastSeenAt)}>
                               {formatRelativeTime(u.lastSeenAt)}
                             </td>
-                            <td className="px-3 py-3 text-right font-mono">{u.page_views}</td>
-                            <td className="px-3 py-3 text-right font-mono">{u.person_views}</td>
-                            <td className="px-3 py-3 text-right font-mono">{u.document_views}</td>
-                            <td className="px-3 py-3 text-right font-mono">{u.ask_ai}</td>
-                            <td className="px-3 py-3 text-right font-mono">{u.persona_chats}</td>
-                            <td className="px-3 py-3 text-right font-mono">{u.searches}</td>
-                            <td className="px-4 py-3 text-right font-mono font-semibold text-[var(--text)]">{u.total_events}</td>
+                            <td className="px-3 py-3 text-right tabular-nums">{u.page_views}</td>
+                            <td className="px-3 py-3 text-right tabular-nums">{u.person_views}</td>
+                            <td className="px-3 py-3 text-right tabular-nums">{u.document_views}</td>
+                            <td className="px-3 py-3 text-right tabular-nums">{u.ask_ai}</td>
+                            <td className="px-3 py-3 text-right tabular-nums">{u.persona_chats}</td>
+                            <td className="px-3 py-3 text-right tabular-nums">{u.searches}</td>
+                            <td className="px-4 py-3 text-right tabular-nums font-semibold text-[var(--text)]">{u.total_events}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -1255,7 +1255,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                           <ChevronRight className="h-4 w-4 text-[var(--dim)] shrink-0" />
                         )}
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-mono font-semibold ${
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] tabular-nums font-semibold ${
                             idx === 0
                               ? 'bg-[var(--accent)] text-white'
                               : 'bg-[var(--surface-alt)] text-[var(--text)] border border-[var(--border)]'
@@ -1268,7 +1268,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                           {rel.category}
                         </span>
                       </div>
-                      <span className="text-xs font-mono text-[var(--dim)]">{rel.date}</span>
+                      <span className="text-xs tabular-nums text-[var(--dim)]">{rel.date}</span>
                     </button>
                     {isOpen && (
                       <ul className="px-11 pb-3.5 space-y-1 text-xs text-[var(--dim)] list-disc">
@@ -1448,7 +1448,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                 >
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono font-semibold text-[var(--text)]">
+                      <span className="tabular-nums font-semibold text-[var(--text)]">
                         {c.claim_key || c.id.slice(0, 8)}
                       </span>
                       <span className="rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 font-medium">
@@ -1457,8 +1457,8 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
                       <span
                         className={`rounded-full px-2 py-0.5 font-semibold uppercase text-[10px] ${
                           c.visibility === 'internal'
-                            ? 'bg-[#c08b3e]/15 text-[#c08b3e]'
-                            : 'bg-[#5c8a5c]/15 text-[#5c8a5c]'
+                            ? 'bg-[var(--tier-open)]/15 text-[var(--tier-open)]'
+                            : 'bg-[var(--tier-verified)]/15 text-[var(--tier-verified)]'
                         }`}
                       >
                         {c.visibility}
@@ -1557,7 +1557,7 @@ export function AdminView({ onSettingsChanged }: { onSettingsChanged?: () => voi
 
           <div className="card-surface p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="text-sm">
-              <strong>AI Backend Mode:</strong> <span className="font-mono text-[var(--accent)]">{integrity.ai_mode}</span>
+              <strong>AI Backend Mode:</strong> <span className="tabular-nums text-[var(--accent)]">{integrity.ai_mode}</span>
             </div>
             <div className="flex flex-wrap gap-2">
               <a

@@ -237,7 +237,7 @@ export function ContributeView({
                 className="w-full rounded-lg border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-sm"
               />
               {targetId && (
-                <div className="text-[11px] text-[#5c8a5c] font-medium">
+                <div className="text-[11px] text-[var(--tier-verified)] font-medium">
                   Linked to profile: {personSearch || targetId}
                 </div>
               )}
@@ -385,8 +385,8 @@ export function ContributeView({
       ) : (
         <div className="space-y-4">
           {successMsg && (
-            <div className="flex items-center gap-2 rounded-xl border border-[#2f7a4d] bg-[#2f7a4d]/10 px-4 py-3 text-sm">
-              <CheckCircle2 className="h-4 w-4 text-[#2f7a4d] shrink-0" />
+            <div className="flex items-center gap-2 rounded-xl border border-[var(--status-success)] bg-[var(--status-success)]/10 px-4 py-3 text-sm">
+              <CheckCircle2 className="h-4 w-4 text-[var(--status-success)] shrink-0" />
               <span>{successMsg}</span>
             </div>
           )}

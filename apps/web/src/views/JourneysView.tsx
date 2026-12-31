@@ -587,7 +587,7 @@ export function JourneysView({
                   <strong>Dotted</strong> = Candidate
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <span className="h-3 w-4 rounded-sm bg-[#2f6d5d]/20 border border-dashed border-[#2f6d5d] inline-block" />
+                  <span className="h-3 w-4 rounded-sm bg-[var(--status-forest)]/20 border border-dashed border-[#2f6d5d] inline-block" />
                   <strong>Wash</strong> = Region only
                 </span>
               </div>
@@ -621,7 +621,7 @@ export function JourneysView({
                       key={rt.id}
                       className={`rounded-lg border p-3 text-xs space-y-1 ${
                         rt.status === 'candidate'
-                          ? 'border-dashed border-[#c08b3e] bg-[#c08b3e]/5'
+                          ? 'border-dashed border-[var(--tier-open)] bg-[var(--tier-open)]/5'
                           : 'border-[var(--border)] bg-[var(--surface-alt)]'
                       }`}
                     >
@@ -691,7 +691,7 @@ export function JourneysView({
                     key={c.id}
                     type="button"
                     onClick={() => setActiveCohortId(c.id)}
-                    className={`rounded-xl px-3.5 py-2 text-left transition-all cursor-pointer border ${
+                    className={`rounded-xl px-3.5 py-2 text-left transition-[transform,opacity,background-color,border-color,box-shadow,width] cursor-pointer border ${
                       active
                         ? 'border-[var(--accent)] bg-[var(--accent)] text-white shadow-sm'
                         : 'border-[var(--border)] bg-[var(--surface-alt)] text-[var(--text)] hover:border-[var(--accent)]'
@@ -749,8 +749,8 @@ export function JourneysView({
 
             {/* 3 Explicit Evidence-Tier Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="rounded-xl border border-[#5c8a5c]/40 bg-[#5c8a5c]/5 p-4 space-y-2">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#5c8a5c] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              <div className="rounded-xl border border-[var(--tier-verified)]/40 bg-[var(--tier-verified)]/5 p-4 space-y-2">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--tier-verified)] px-2.5 py-0.5 text-[11px] font-semibold text-white">
                   <CheckCircle2 className="h-3 w-3" />
                   Known about this family
                 </div>
@@ -759,8 +759,8 @@ export function JourneysView({
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#5b7d9e]/40 bg-[#5b7d9e]/5 p-4 space-y-2">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#5b7d9e] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              <div className="rounded-xl border border-[var(--tier-family)]/40 bg-[var(--tier-family)]/5 p-4 space-y-2">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--tier-family)] px-2.5 py-0.5 text-[11px] font-semibold text-white">
                   <BookOpen className="h-3 w-3" />
                   Documented for place / time / class
                 </div>
@@ -769,8 +769,8 @@ export function JourneysView({
                 </p>
               </div>
 
-              <div className="rounded-xl border border-[#c08b3e]/40 bg-[#c08b3e]/5 p-4 space-y-2">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-[#c08b3e] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              <div className="rounded-xl border border-[var(--tier-open)]/40 bg-[var(--tier-open)]/5 p-4 space-y-2">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--tier-open)] px-2.5 py-0.5 text-[11px] font-semibold text-white">
                   <HelpCircle className="h-3 w-3" />
                   Plausible reconstruction
                 </div>
@@ -796,7 +796,7 @@ export function JourneysView({
                         </div>
                         <div className="h-2 w-full rounded-full bg-[var(--border)] overflow-hidden">
                           <div
-                            className="h-full rounded-full bg-[var(--accent)] transition-all duration-500"
+                            className="h-full rounded-full bg-[var(--accent)] transition-[transform,opacity,background-color,border-color,box-shadow,width] duration-500"
                             style={{ width: `${Math.max(4, Math.min(100, bar.bar_pct))}%` }}
                           />
                         </div>
@@ -898,7 +898,7 @@ export function JourneysView({
                     </div>
                     <p className="text-xs text-[var(--dim)]">{d.meaning}</p>
                     {d.caveat && (
-                      <div className="text-[11px] text-[#c08b3e] font-medium">Note: {d.caveat}</div>
+                      <div className="text-[11px] text-[var(--tier-open)] font-medium">Note: {d.caveat}</div>
                     )}
                   </div>
                 );
@@ -969,8 +969,8 @@ export function JourneysView({
       {/* ================================================================= */}
       {subView === 'retracing' && geo && (
         <div className="space-y-5 max-w-6xl mx-auto">
-          <div className="rounded-xl border-2 border-[#5b7d9e]/50 bg-[#5b7d9e]/10 p-4 flex items-start gap-3">
-            <Plane className="h-5 w-5 text-[#5b7d9e] shrink-0 mt-0.5" />
+          <div className="rounded-xl border-2 border-[var(--tier-family)]/50 bg-[var(--tier-family)]/10 p-4 flex items-start gap-3">
+            <Plane className="h-5 w-5 text-[var(--tier-family)] shrink-0 mt-0.5" />
             <div className="space-y-1 text-sm">
               <div className="font-semibold text-[var(--text)]">
                 A trip we could take today — not a route any ancestor took
@@ -1026,8 +1026,8 @@ export function JourneysView({
                       )}
 
                       {stop.caveats && (
-                        <div className="rounded-lg border border-[#c08b3e]/40 bg-[#c08b3e]/10 px-3 py-2 text-xs text-[var(--text)]">
-                          <strong className="text-[#c08b3e]">Planning &amp; archive note: </strong>
+                        <div className="rounded-lg border border-[var(--tier-open)]/40 bg-[var(--tier-open)]/10 px-3 py-2 text-xs text-[var(--text)]">
+                          <strong className="text-[var(--tier-open)]">Planning &amp; archive note: </strong>
                           {stop.caveats}
                         </div>
                       )}
@@ -1155,7 +1155,7 @@ export function JourneysView({
 
                   {unlocated.length > 0 && (
                     <div className="rounded-lg bg-[var(--surface-alt)] px-3 py-2 text-xs text-[var(--dim)] flex items-center gap-2">
-                      <AlertCircle className="h-3.5 w-3.5 text-[#c08b3e] shrink-0" />
+                      <AlertCircle className="h-3.5 w-3.5 text-[var(--tier-open)] shrink-0" />
                       {unlocated.length} stop(s) intentionally unlocated (R9).
                     </div>
                   )}

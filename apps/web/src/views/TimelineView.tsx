@@ -208,7 +208,7 @@ export function TimelineView({
               <article key={entry.id} className="relative flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-5">
                 {/* Year column */}
                 <div className="sm:absolute sm:-left-24 sm:w-[4.25rem] sm:text-right pt-1">
-                  <span className="font-mono text-xs font-semibold text-[var(--dim)]">
+                  <span className="tabular-nums text-xs font-semibold text-[var(--dim)]">
                     {entry.display_date}
                   </span>
                 </div>
@@ -220,9 +220,9 @@ export function TimelineView({
                     isEra
                       ? 'bg-[var(--dim)]'
                       : isQuestion
-                        ? 'bg-[#c08b3e]'
+                        ? 'bg-[var(--tier-open)]'
                         : isDoc
-                          ? 'bg-[#5b7d9e]'
+                          ? 'bg-[var(--tier-family)]'
                           : 'bg-[var(--accent)]'
                   }`}
                 />
@@ -233,15 +233,15 @@ export function TimelineView({
                     isEra
                       ? 'bg-[var(--surface-alt)]/60 border border-[var(--border)]/70'
                       : isQuestion
-                        ? 'bg-[#c08b3e]/5 border border-dashed border-[#c08b3e]/60'
+                        ? 'bg-[var(--tier-open)]/5 border border-dashed border-[var(--tier-open)]/60'
                         : 'card-surface'
                   }`}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[10px] uppercase tracking-wider text-[var(--dim)]">
                     <span className="inline-flex items-center gap-1 font-semibold">
                       {isEra && <Globe2 className="h-3 w-3" />}
-                      {isQuestion && <HelpCircle className="h-3 w-3 text-[#c08b3e]" />}
-                      {isDoc && <FileText className="h-3 w-3 text-[#5b7d9e]" />}
+                      {isQuestion && <HelpCircle className="h-3 w-3 text-[var(--tier-open)]" />}
+                      {isDoc && <FileText className="h-3 w-3 text-[var(--tier-family)]" />}
                       {isEra
                         ? 'Era context'
                         : isQuestion

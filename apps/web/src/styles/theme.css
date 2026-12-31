@@ -33,6 +33,15 @@
   --tier-open: #c08b3e;
   --tier-unknown: #a6adb8;
 
+  /* Cinema / Documentary & highlight tokens */
+  --surface-cinema: #1c1a17;
+  --surface-cinema-text: #ece7dc;
+  --surface-cinema-muted: #b7b2a6;
+  --accent-gold: #e6c98a;
+  --status-success: #2f7a4d;
+  --status-danger: #a03a2a;
+  --status-forest: #2f6d5d;
+
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
 

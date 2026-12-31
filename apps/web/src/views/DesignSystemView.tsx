@@ -57,7 +57,7 @@ export function DesignSystemView({
               <div>
                 <div className="text-sm font-semibold">{c.name}</div>
                 <div className="text-[11px] text-[var(--dim)]">{c.role}</div>
-                <div className="mt-1 flex justify-between font-mono text-[10px] text-[var(--dim)]">
+                <div className="mt-1 flex justify-between tabular-nums text-[10px] text-[var(--dim)]">
                   <span>L: {c.light}</span>
                   <span>D: {c.dark}</span>
                 </div>
@@ -81,7 +81,7 @@ export function DesignSystemView({
                     <div className="text-[var(--dim)]">{t.role}</div>
                   </div>
                 </div>
-                <code className="font-mono text-[11px] text-[var(--dim)]">{t.light}</code>
+                <code className="tabular-nums text-[11px] text-[var(--dim)]">{t.light}</code>
               </div>
             ))}
           </div>
@@ -102,7 +102,7 @@ export function DesignSystemView({
                     <div className="text-[var(--dim)]">{b.role}</div>
                   </div>
                 </div>
-                <code className="font-mono text-[10px] text-[var(--dim)]">{b.cssVar}</code>
+                <code className="tabular-nums text-[10px] text-[var(--dim)]">{b.cssVar}</code>
               </div>
             ))}
           </div>
@@ -125,7 +125,7 @@ export function DesignSystemView({
         <div className="card-surface divide-y divide-[var(--border)]">
           {DESIGN_TOKENS.typeScale.map((step) => (
             <div key={step.name} className="px-4 py-3.5 space-y-1">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-[var(--dim)]">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums text-[var(--dim)]">
                 <span>
                   {step.name} · {step.sizePx}px · {step.font} · w{step.weight}
                 </span>
@@ -153,7 +153,7 @@ export function DesignSystemView({
           <div className="card-surface p-4 space-y-3">
             {DESIGN_TOKENS.spacingGrid.map((sp) => (
               <div key={sp.name} className="flex items-center gap-4 text-xs">
-                <span className="w-20 font-mono text-[var(--dim)] shrink-0">
+                <span className="w-20 tabular-nums text-[var(--dim)] shrink-0">
                   {sp.px}px
                 </span>
                 <div
@@ -176,7 +176,7 @@ export function DesignSystemView({
                   style={{ borderRadius: `${r.px}px` }}
                 />
                 <div>
-                  <div className="font-mono font-semibold">{r.px}px ({r.name})</div>
+                  <div className="tabular-nums font-semibold">{r.px}px ({r.name})</div>
                   <div className="text-[var(--dim)]">{r.usage}</div>
                 </div>
               </div>
@@ -202,14 +202,14 @@ export function DesignSystemView({
               <div className="font-semibold text-[var(--text)]">{DESIGN_TOKENS.motion.ease.name}</div>
               <div className="text-[var(--dim)]">{DESIGN_TOKENS.motion.ease.usage}</div>
             </div>
-            <code className="font-mono text-[11px] text-[var(--dim)]">
+            <code className="tabular-nums text-[11px] text-[var(--dim)]">
               {DESIGN_TOKENS.motion.ease.cssVar}: {DESIGN_TOKENS.motion.ease.value}
             </code>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 border-t border-[var(--border)] pt-3">
             {DESIGN_TOKENS.motion.durations.map((d) => (
               <div key={d.cssVar} className="panel-recessed p-3">
-                <div className="font-mono font-semibold text-[var(--text)]">
+                <div className="tabular-nums font-semibold text-[var(--text)]">
                   {d.name} · {d.ms}ms <span className="text-[var(--dim)]">({d.cssVar})</span>
                 </div>
                 <div className="mt-0.5 text-[var(--dim)]">{d.usage}</div>

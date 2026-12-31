@@ -798,7 +798,7 @@ export function App() {
             <div className="border-t border-[var(--border)] p-4 space-y-2 text-xs text-[var(--dim)]">
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate">Signed in as {user.email}</span>
-                <span className="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--text)]">
+                <span className="shrink-0 rounded-full border border-[var(--border)] bg-[var(--surface-alt)] px-2 py-0.5 tabular-nums text-[10px] font-semibold text-[var(--text)]">
                   {CURRENT_RELEASE.version}
                 </span>
               </div>
@@ -949,7 +949,7 @@ export function App() {
           <span className="text-[var(--border)]">·</span>
           <span
             data-testid="ui-version-badge"
-            className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--text)]"
+            className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 tabular-nums text-[10px] font-semibold text-[var(--text)]"
             title={`${CURRENT_RELEASE.title} (${CURRENT_RELEASE.date})`}
           >
             UI {CURRENT_RELEASE.version} ({CURRENT_RELEASE.date})

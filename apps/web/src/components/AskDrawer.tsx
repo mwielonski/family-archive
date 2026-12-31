@@ -377,7 +377,7 @@ export function AskDrawer({
                               }}
                               className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs hover:border-[var(--accent)] transition-colors cursor-pointer"
                             >
-                              <span className="font-mono text-[10px] text-[var(--accent)]">[{c.index}]</span>
+                              <span className="tabular-nums text-[10px] text-[var(--accent)]">[{c.index}]</span>
                               <span className="font-medium truncate max-w-[180px]">{c.title}</span>
                               <ArrowUpRight className="h-3 w-3 text-[var(--dim)]" />
                             </button>

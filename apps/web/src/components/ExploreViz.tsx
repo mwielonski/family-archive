@@ -344,7 +344,7 @@ export function ExploreViz({
                 {filtered.length} people
               </span>
               {cursorYear < maxYear && (
-                <span className="text-xs font-mono text-[var(--accent)]">
+                <span className="text-xs tabular-nums text-[var(--accent)]">
                   · {reachedCount} by {cursorYear}
                 </span>
               )}
@@ -377,7 +377,7 @@ export function ExploreViz({
                 }}
                 className="w-full accent-[var(--accent)] cursor-pointer"
               />
-              <span className="font-mono text-xs font-semibold text-[var(--text)] w-11 text-right">
+              <span className="tabular-nums text-xs font-semibold text-[var(--text)] w-11 text-right">
                 {cursorYear}
               </span>
               {cursorYear < maxYear && (
@@ -437,7 +437,7 @@ export function ExploreViz({
                       stroke={isSelected ? 'var(--text)' : 'var(--surface)'}
                       strokeWidth={isSelected ? 2.5 : 1.5}
                       opacity={isDimmed ? 0.16 : 0.94}
-                      className="cursor-pointer transition-all duration-300"
+                      className="cursor-pointer transition-[transform,opacity,background-color,border-color,box-shadow,width] duration-300"
                       onClick={() => setSelectedId(person.id)}
                     >
                       <title>
@@ -550,7 +550,7 @@ export function ExploreViz({
                   <div className="relative flex-1 h-4 rounded bg-[var(--surface-alt)]/70">
                     {widthPct > 0 && (
                       <div
-                        className="absolute inset-y-0.5 rounded-full transition-all duration-300"
+                        className="absolute inset-y-0.5 rounded-full transition-[transform,opacity,background-color,border-color,box-shadow,width] duration-300"
                         style={{
                           left: `${leftPct}%`,
                           width: `${widthPct}%`,
@@ -560,7 +560,7 @@ export function ExploreViz({
                       />
                     )}
                   </div>
-                  <span className="w-20 shrink-0 text-right font-mono text-[10px] text-[var(--dim)]">
+                  <span className="w-20 shrink-0 text-right tabular-nums text-[10px] text-[var(--dim)]">
                     {p.birthYear}–{p.living ? 'now' : p.deathYear || '?'}
                   </span>
                 </button>

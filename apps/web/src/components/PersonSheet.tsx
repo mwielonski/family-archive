@@ -280,14 +280,14 @@ export function PersonSheet({
                   {data.open_questions && data.open_questions.length > 0 && (
                     <section className="space-y-2.5">
                       <h3 className="text-xs font-semibold uppercase tracking-widest text-[var(--dim)] flex items-center gap-1.5">
-                        <HelpCircle className="h-3.5 w-3.5 text-[#c08b3e]" />
+                        <HelpCircle className="h-3.5 w-3.5 text-[var(--tier-open)]" />
                         What we don&apos;t know yet
                       </h3>
                       <div className="space-y-3">
                         {data.open_questions.map((oq) => (
                           <div
                             key={oq.id}
-                            className="rounded-xl border border-dashed border-[#c08b3e]/50 bg-[#c08b3e]/5 p-3.5 space-y-2"
+                            className="rounded-xl border border-dashed border-[var(--tier-open)]/50 bg-[var(--tier-open)]/5 p-3.5 space-y-2"
                           >
                             <p className="font-editorial text-sm font-medium leading-snug">
                               {oq.question_md}
@@ -644,7 +644,7 @@ export function PersonSheet({
                   >
                     {copiedLink ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#5c8a5c]" />
+                        <Check className="h-3.5 w-3.5 text-[var(--tier-verified)]" />
                         Copied
                       </>
                     ) : (

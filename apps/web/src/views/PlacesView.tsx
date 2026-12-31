@@ -459,7 +459,7 @@ export function PlacesView({
             <div className="card-surface p-4 space-y-2.5">
               <div className="space-y-1">
                 <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-[var(--dim)]">
-                  <HelpCircle className="h-3.5 w-3.5 text-[#c08b3e]" />
+                  <HelpCircle className="h-3.5 w-3.5 text-[var(--tier-open)]" />
                   Not yet pinned on map ({data.unlocated.length})
                 </div>
                 <p className="text-[11px] leading-relaxed text-[var(--dim)]">

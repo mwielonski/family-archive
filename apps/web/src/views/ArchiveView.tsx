@@ -327,7 +327,7 @@ export function ArchiveView({
                       src={detail.scan_url}
                       alt={detail.title}
                       style={{ width: `${scanZoom * 100}%`, maxWidth: scanZoom > 1 ? 'none' : '100%' }}
-                      className="mx-auto rounded shadow-sm transition-all"
+                      className="mx-auto rounded shadow-sm transition-[transform,opacity,background-color,border-color,box-shadow,width]"
                     />
                   </div>
                 )}

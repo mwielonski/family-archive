@@ -106,7 +106,7 @@ export function LineThroughYouCard({
 
   return (
     <section
-      className="rounded-2xl border border-[var(--border)] bg-[#1f2621] text-[#ece7dc] p-4 space-y-3 shadow-sm"
+      className="rounded-2xl border border-[var(--border)] bg-[#1f2621] text-[var(--surface-cinema-text)] p-4 space-y-3 shadow-sm"
       aria-label="The line through you"
     >
       {/* Two-state Banner Pill (CHAIN-1) */}
@@ -122,7 +122,7 @@ export function LineThroughYouCard({
           <span>{showOutcome ? outText : cfText}</span>
         </div>
 
-        <span className="font-mono text-xs font-semibold text-[#e6c98a]">
+        <span className="tabular-nums text-xs font-semibold text-[var(--accent-gold)]">
           {greyedCount >= middleCount
             ? `${totalDescendants} gone — and the last one is you`
             : `${greyedCount} gone…`}
@@ -130,8 +130,8 @@ export function LineThroughYouCard({
       </div>
 
       <div className="text-xs text-[#b7c0b7]">
-        Everyone from <strong className="text-[#ece7dc]">{ancestor.displayName}</strong> down to{' '}
-        <strong className="text-[#ece7dc]">{viewer.displayName}</strong>
+        Everyone from <strong className="text-[var(--surface-cinema-text)]">{ancestor.displayName}</strong> down to{' '}
+        <strong className="text-[var(--surface-cinema-text)]">{viewer.displayName}</strong>
       </div>
 
       {/* Ordered Generational Chain (screen-reader accessible <ol>) */}
@@ -148,17 +148,17 @@ export function LineThroughYouCard({
                 type="button"
                 onClick={() => onSelectPerson?.(node.id)}
                 disabled={node.id === currentPersonId}
-                className={`flex w-full items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left transition-all ${
+                className={`flex w-full items-center justify-between gap-2 rounded-xl border px-2.5 py-2 text-left transition-[transform,opacity,background-color,border-color,box-shadow,width] ${
                   isGreyed
                     ? 'border-white/10 bg-white/[0.03] text-[#8d948d]'
-                    : 'border-[#e6c98a]/40 bg-[#e6c98a]/10 text-[#f5ecd3]'
-                } ${node.id === currentPersonId ? 'cursor-default' : 'hover:border-[#e6c98a] cursor-pointer'}`}
+                    : 'border-[var(--accent-gold)]/40 bg-[var(--accent-gold)]/10 text-[#f5ecd3]'
+                } ${node.id === currentPersonId ? 'cursor-default' : 'hover:border-[var(--accent-gold)] cursor-pointer'}`}
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <span
                     aria-hidden="true"
                     className={`h-2 w-2 rounded-full shrink-0 transition-colors ${
-                      isGreyed ? 'bg-[#6e746e]' : 'bg-[#e6c98a]'
+                      isGreyed ? 'bg-[#6e746e]' : 'bg-[var(--accent-gold)]'
                     }`}
                   />
                   <span className={`truncate font-medium ${isGreyed ? 'line-through decoration-white/30' : ''}`}>
@@ -167,7 +167,7 @@ export function LineThroughYouCard({
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   {node.year && (
-                    <span className="font-mono text-[10px] opacity-75">b. {node.year}</span>
+                    <span className="tabular-nums text-[10px] opacity-75">b. {node.year}</span>
                   )}
                   {isOpenLink && (
                     <span title="Open lead / unverified link">
@@ -183,7 +183,7 @@ export function LineThroughYouCard({
 
       {/* Weakest-link Grade Notice (CHAIN-3 — visible before, during, and after wave) */}
       {weakestNote && (
-        <div className="flex items-center gap-1.5 rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-[11px] text-[#e6c98a]">
+        <div className="flex items-center gap-1.5 rounded-lg bg-white/[0.06] px-2.5 py-1.5 text-[11px] text-[var(--accent-gold)]">
           <ShieldAlert className="h-3.5 w-3.5 shrink-0" />
           <span>{weakestNote}</span>
         </div>
@@ -195,7 +195,7 @@ export function LineThroughYouCard({
           type="button"
           onClick={handlePlayOrToggle}
           disabled={playing}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[#e6c98a] px-3.5 py-1.5 text-xs font-semibold text-[#1f2621] hover:opacity-90 disabled:opacity-60 cursor-pointer transition-opacity"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-gold)] px-3.5 py-1.5 text-xs font-semibold text-[#1f2621] hover:opacity-90 disabled:opacity-60 cursor-pointer transition-opacity"
         >
           <Play className="h-3.5 w-3.5" />
           {reducedMotion

@@ -84,19 +84,19 @@ export function StoriesView({ onOpenPerson }: { onOpenPerson: (slug: string) => 
           aria-label="Family Documentary"
           className="card-surface overflow-hidden border-[var(--accent)]/40"
         >
-          <div className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 bg-[#1c1a17] text-[#ece7dc]">
+          <div className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4 bg-[var(--surface-cinema)] text-[var(--surface-cinema-text)]">
             <div className="flex items-start gap-3 min-w-0">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#e6c98a]/20 text-[#e6c98a]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-gold)]/20 text-[var(--accent-gold)]">
                 <Film className="h-5 w-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-[10px] font-semibold uppercase tracking-widest text-[#e6c98a]">
+                <div className="text-[10px] font-semibold uppercase tracking-widest text-[var(--accent-gold)]">
                   Archive Film · Private Family Screening
                 </div>
                 <h2 className="font-editorial text-lg sm:text-xl font-bold leading-snug">
                   {docInfo.title || 'How Our Lines Came Together'}
                 </h2>
-                <p className="text-xs text-[#b7b2a6]">
+                <p className="text-xs text-[var(--surface-cinema-muted)]">
                   {docInfo.subtitle || 'Real archive documents & photos · Burned-in subtitles · Local Kokoro narration'}
                 </p>
               </div>
@@ -107,7 +107,7 @@ export function StoriesView({ onOpenPerson }: { onOpenPerson: (slug: string) => 
                   href={docInfo.srtUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-xs text-[#ece7dc] hover:bg-white/10"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-xs text-[var(--surface-cinema-text)] hover:bg-white/10"
                 >
                   <Subtitles className="h-3.5 w-3.5" />
                   SRT
@@ -116,7 +116,7 @@ export function StoriesView({ onOpenPerson }: { onOpenPerson: (slug: string) => 
               <button
                 type="button"
                 onClick={() => setShowPlayer((p) => !p)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#e6c98a] px-4 py-1.5 text-xs font-semibold text-[#1c1a17] hover:opacity-90 cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-gold)] px-4 py-1.5 text-xs font-semibold text-[var(--surface-cinema)] hover:opacity-90 cursor-pointer"
               >
                 {showPlayer ? <X className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                 {showPlayer ? 'Close player' : 'Watch the Documentary'}
@@ -140,13 +140,13 @@ export function StoriesView({ onOpenPerson }: { onOpenPerson: (slug: string) => 
                 }
               />
               {videoError && (
-                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs text-[#ece7dc]">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-white/10 px-3 py-2 text-xs text-[var(--surface-cinema-text)]">
                   <span>{videoError}</span>
                   <a
                     href={docInfo.videoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="rounded-full bg-[#e6c98a] px-3 py-1 font-semibold text-[#1c1a17]"
+                    className="rounded-full bg-[var(--accent-gold)] px-3 py-1 font-semibold text-[var(--surface-cinema)]"
                   >
                     Open Video Directly
                   </a>
@@ -439,13 +439,13 @@ export function QuestionsView({ canSubmit }: { canSubmit: boolean }) {
           <span>{pct}%</span>
         </div>
         <div className="h-2 w-full rounded-full bg-[var(--surface-alt)] overflow-hidden">
-          <div className="h-full rounded-full bg-[var(--accent)] transition-all" style={{ width: `${pct}%` }} />
+          <div className="h-full rounded-full bg-[var(--accent)] transition-[transform,opacity,background-color,border-color,box-shadow,width]" style={{ width: `${pct}%` }} />
         </div>
       </div>
 
       {notice && (
-        <div className="flex items-center gap-2 rounded-xl border border-[#2f7a4d] bg-[#2f7a4d]/10 px-4 py-3 text-sm">
-          <CheckCircle2 className="h-4 w-4 text-[#2f7a4d] shrink-0" />
+        <div className="flex items-center gap-2 rounded-xl border border-[var(--status-success)] bg-[var(--status-success)]/10 px-4 py-3 text-sm">
+          <CheckCircle2 className="h-4 w-4 text-[var(--status-success)] shrink-0" />
           <span>{notice}</span>
         </div>
       )}

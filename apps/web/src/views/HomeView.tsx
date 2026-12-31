@@ -312,7 +312,7 @@ export function HomeView({
                   r={selectedId === d.person.id ? 6.5 : 4}
                   fill={d.color}
                   opacity={selectedId === d.person.id ? 1 : 0.72}
-                  className="cursor-pointer transition-all"
+                  className="cursor-pointer transition-[transform,opacity,background-color,border-color,box-shadow,width]"
                   onClick={() => setSelectedId(d.person.id)}
                 >
                   <title>{d.person.displayName}</title>

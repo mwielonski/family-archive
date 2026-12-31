@@ -799,7 +799,7 @@ export function TreeView({
     return (
       <div key={u.id} className="space-y-2">
         <div
-          className="card-surface flex flex-wrap items-center justify-between gap-3 p-3.5 transition-all"
+          className="card-surface flex flex-wrap items-center justify-between gap-3 p-3.5 transition-[transform,opacity,background-color,border-color,box-shadow,width]"
           style={{
             borderLeftWidth: 4,
             borderLeftColor: ink,
@@ -1033,7 +1033,7 @@ export function TreeView({
                 >
                   <ZoomOut className="h-3.5 w-3.5" />
                 </button>
-                <span className="w-10 text-center text-[11px] font-mono text-[var(--dim)]">{Math.round(zoom * 100)}%</span>
+                <span className="w-10 text-center text-[11px] tabular-nums text-[var(--dim)]">{Math.round(zoom * 100)}%</span>
                 <button
                   type="button"
                   onClick={() => setZoom((z) => Math.min(1.4, Number((z + 0.1).toFixed(2))))}
@@ -1258,7 +1258,7 @@ export function TreeView({
                             return (
                               <div
                                 key={p.id}
-                                className={`transition-all rounded-lg ${
+                                className={`transition-[transform,opacity,background-color,border-color,box-shadow,width] rounded-lg ${
                                   idx === 1 ? 'border-t border-[var(--border)]/70 pt-1.5' : ''
                                 } ${
                                   isChildMatch

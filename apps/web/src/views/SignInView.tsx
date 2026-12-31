@@ -111,7 +111,7 @@ export function SignInView({
         </div>
 
         {localError && (
-          <div className="rounded-lg border border-[#a03a2a]/40 bg-[#a03a2a]/10 px-3 py-2 text-xs text-[#a03a2a]">
+          <div className="rounded-lg border border-[var(--status-danger)]/40 bg-[var(--status-danger)]/10 px-3 py-2 text-xs text-[var(--status-danger)]">
             {localError}
           </div>
         )}

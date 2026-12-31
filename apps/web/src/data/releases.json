@@ -1,5 +1,15 @@
 [
   {
+    "version": "v1.2.2",
+    "date": "2026-12-30",
+    "title": "Design Polish Pass 1 (Typography, Tokens & Transitions)",
+    "category": "ux",
+    "highlights": [
+      "Loaded Inter web font consistently across platforms and switched 36 numeric/date font-mono labels to tabular-nums.",
+      "Replaced all 10 transition-all rules with explicit GPU-composited CSS transitions and tokenized 68 hardcoded hex color classes in theme.css."
+    ]
+  },
+  {
     "version": "v1.2.1",
     "date": "2026-12-30",
     "title": "Graceful Quota Fallback for Research Agent Discovery",
